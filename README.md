@@ -213,7 +213,7 @@ Rajapinta tunnistaa sivuston pyynnön Origin- ja Referer-otsakkeista. Siksi lohk
 
 ### Tekniikat
 
-- `@wordpress/scripts` 36 käännökseen
+- `@wordpress/scripts` 38 käännökseen
 - React (`@wordpress/element`) ja SWR tiedonhakuun
 - `date-fns` ja `react-datepicker` päivämääriin
 - SCSS ja BEM-nimeäminen
