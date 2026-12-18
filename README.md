@@ -240,7 +240,7 @@ Commit-viesteissä käytetään etuliitteitä `feat:`, `fix:`, `docs:`, `chore:`
 
 ### Ohjelmistoluettelo (SBOM)
 
-Jokaisen julkaisun liitteenä on ohjelmistoluettelo kahdessa muodossa: `sbom-cyclonedx.json` (CycloneDX) ja `sbom-spdx.json` (SPDX). Ne tehdään npm:n omalla `npm sbom` -komennolla lukitustiedostosta. Luettelot valmistelevat EU:n kyberkestävyyssäädöksen (CRA) vaatimuksia.
+Jokaisen julkaisun liitteenä on ohjelmistoluettelo kahdessa muodossa: `sbom-cyclonedx.json` (CycloneDX) ja `sbom-spdx.json` (SPDX). Ne tehdään npm:n omalla `npm sbom` -komennolla lukitustiedostosta.
 
 Riippuvuuksien haavoittuvuuksia seuraa Dependabot. Versiopäivitykset se ehdottaa aikaisintaan kaksi päivää julkaisun jälkeen, tietoturvapäivitykset heti.
 
