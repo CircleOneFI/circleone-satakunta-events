@@ -6,6 +6,7 @@
  */
 
 import { priceLabel } from './pricing';
+import { safeHttpUrl, safePlaceholder } from './utils/safeUrl';
 
 /**
  * Normalize a raw API event into the component view-model.
@@ -15,6 +16,8 @@ import { priceLabel } from './pricing';
  * - priceLabel: localized display price ('' = nothing to show)
  * - isVirtual: boolean
  * - contact: { name, email, phone } from the provider
+ * - url, virtualEventUrl: '' unless an http(s) address
+ * - placeholder: '' unless a base64 image data address
  *
  * @param {Object} apiEvent - Raw event from the API
  * @param {string} language - Language code for localized derivations
@@ -37,6 +40,9 @@ const normalizeEvent = ( apiEvent, language = 'fi' ) => {
 		},
 		priceLabel: priceLabel( apiEvent, language ),
 		isVirtual: !! apiEvent.isVirtualEvent,
+		url: safeHttpUrl( apiEvent.url ),
+		virtualEventUrl: safeHttpUrl( apiEvent.virtualEventUrl ),
+		placeholder: safePlaceholder( apiEvent.placeholder ),
 		contact: {
 			name: apiEvent.provider?.name || '',
 			email: apiEvent.provider?.email || '',

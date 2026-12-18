@@ -5,6 +5,7 @@
  */
 
 import { t } from './languages';
+import { safeHttpUrl } from './utils/safeUrl';
 
 /**
  * The price string for an event, owning the precedence and visibility
@@ -29,18 +30,19 @@ export const priceLabel = ( event, language = 'fi' ) => {
  * External link with the shared ticket-link attributes
  *
  * @param {Object} props           - Component props
- * @param {string} props.href      - Link URL (renders nothing when empty)
+ * @param {string} props.href      - Link URL (renders nothing unless http or https)
  * @param {string} props.className - Optional class name
  * @param {*}      props.children  - Link content (defaults to the URL)
  * @return {Element|null} Anchor element or null
  */
 export const TicketLink = ( { href, className, children } ) => {
-	if ( ! href ) {
+	const address = safeHttpUrl( href );
+	if ( ! address ) {
 		return null;
 	}
 	return (
 		<a
-			href={ href }
+			href={ address }
 			target="_blank"
 			rel="noopener noreferrer"
 			className={ className }

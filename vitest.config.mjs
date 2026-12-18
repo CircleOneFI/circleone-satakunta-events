@@ -1,5 +1,9 @@
 import { defineConfig, transformWithOxc } from 'vite';
 
+// The date tests expect Finnish time; without this they fail on a machine in
+// another time zone, such as the CI runner (UTC).
+process.env.TZ = 'Europe/Helsinki';
+
 /**
  * wp-scripts (Babel) compiles JSX inside plain .js files, while Vite only
  * does so for .jsx. This plugin transforms the plugin's .js sources as JSX so
