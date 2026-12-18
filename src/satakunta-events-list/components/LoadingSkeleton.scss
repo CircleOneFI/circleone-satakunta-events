@@ -1,0 +1,95 @@
+/**
+ * LoadingSkeleton Component Styles
+ */
+
+.simple-skeleton {
+	background-color: var(--satakunta-events-skeleton-color);
+	animation: skeletonPulse var(--satakunta-events-skeleton-duration) ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+
+	0%,
+	100% {
+		background-color: var(--satakunta-events-skeleton-color);
+	}
+
+	50% {
+		background-color: var(--satakunta-events-skeleton-color-alt);
+	}
+}
+
+/* Classic grid skeleton */
+.simple-skeleton-classic-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	width: 100%;
+}
+
+/* Skeleton modifier for event cards */
+.event-card--skeleton {
+	pointer-events: none;
+
+	.event-card__title {
+		width: 80%;
+		height: 1.4rem;
+		border-radius: 4px;
+	}
+
+	.satakunta-tag {
+		width: 4rem;
+		height: 1.2rem;
+	}
+
+	.event-card__time {
+		width: 50%;
+		height: 1rem;
+		border-radius: 4px;
+	}
+
+	.event-card__location {
+		width: 60%;
+		height: 1rem;
+		border-radius: 4px;
+	}
+
+	.event-card__description {
+		width: 90%;
+		height: 1rem;
+		border-radius: 4px;
+	}
+}
+
+/* List skeleton */
+.simple-skeleton-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	width: 100%;
+}
+
+/* Responsive grid - uses container queries from parent */
+@container events-block (min-width: 500px) {
+
+	.simple-skeleton-grid,
+	.simple-skeleton-classic-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@container events-block (min-width: 900px) {
+
+	.simple-skeleton-grid,
+	.simple-skeleton-classic-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@container events-block (min-width: 1120px) {
+
+	.simple-skeleton-grid,
+	.simple-skeleton-classic-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}

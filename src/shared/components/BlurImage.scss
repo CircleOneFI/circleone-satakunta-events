@@ -1,0 +1,32 @@
+/**
+ * BlurImage Component Styles - LQIP blur-up effect
+ */
+
+.blur-image {
+	position: relative;
+	background-size: cover !important;
+	background-position: center !important;
+	overflow: hidden;
+
+	/* Pseudo-element for extra blur */
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: inherit;
+		filter: blur(30px);
+		transform: scale(1.2); /* hide blur edges */
+	}
+}
+
+.blur-image__img {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: 0;
+}
+
+.blur-image--loaded .blur-image__img {
+	opacity: 1;
+}

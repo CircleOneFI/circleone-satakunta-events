@@ -1,0 +1,21 @@
+/**
+ * Editor-only styles for the Single Event block.
+ */
+
+.wp-block-satakunta-events-single.satakunta-events-single--editor {
+	padding: 0;
+}
+
+/* Preview wrapper */
+.event-details--preview {
+	position: relative;
+}
+
+/* Image placeholder - matches hero image sizing */
+.event-details__hero-image-placeholder {
+	width: 100%;
+	aspect-ratio: 16/9;
+	max-height: 400px;
+	border-radius: 8px;
+	background: var(--satakunta-events-brand-color, #c36);
+}

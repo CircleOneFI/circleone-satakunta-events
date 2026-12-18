@@ -1,0 +1,194 @@
+/**
+ * EventPopover Component Styles
+ */
+
+.event-popover {
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	max-width: var(--satakunta-events-popover-max-width);
+	max-height: 90vh;
+	width: calc(100% - 2rem);
+	height: fit-content;
+	padding: 0;
+	border: none;
+	border-radius: var(--satakunta-events-card-radius);
+	background: var(--satakunta-events-popover-bg);
+	box-shadow: var(--satakunta-events-popover-shadow);
+	overflow: hidden;
+
+	&::backdrop {
+		background: var(--satakunta-events-popover-backdrop-bg, rgba(0, 0, 0, 0.5));
+		backdrop-filter: var(--satakunta-events-popover-backdrop-blur, blur(4px));
+	}
+}
+
+.event-popover__close {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.5);
+	color: #fff;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+
+	&:hover {
+		background: rgba(0, 0, 0, 0.7);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--satakunta-events-brand-color);
+		outline-offset: 2px;
+	}
+}
+
+.event-popover__container {
+	max-height: 90vh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.event-popover__error {
+	padding: 3rem;
+	text-align: center;
+}
+
+/* Skeleton styles */
+.event-popover__skeleton-image {
+	aspect-ratio: 16/9;
+	width: 100%;
+}
+
+.event-popover__skeleton-content {
+	padding: 1rem 1.5rem 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.event-popover__skeleton-title {
+	height: 1.5rem;
+	width: 80%;
+	border-radius: 4px;
+}
+
+.event-popover__skeleton-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.event-popover__skeleton-meta-item {
+	height: 1rem;
+	width: 5rem;
+	border-radius: 4px;
+}
+
+.event-popover__skeleton-description {
+	height: 1rem;
+	border-radius: 4px;
+
+	&:nth-child(4) {
+		width: 100%;
+	}
+
+	&:nth-child(5) {
+		width: 90%;
+	}
+
+	&:nth-child(6) {
+		width: 70%;
+	}
+}
+
+.event-popover__skeleton-link {
+	height: 1rem;
+	width: 8rem;
+	border-radius: 4px;
+	margin-top: 0.5rem;
+}
+
+.event-popover__image-wrapper {
+	aspect-ratio: 16/9;
+	overflow: hidden;
+	background: #f0f0f0;
+}
+
+.event-popover__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.event-popover__content {
+	padding: 1rem 1.5rem 1.5rem;
+	font-size: var(--satakunta-events-popover-font-size);
+}
+
+.event-popover__title {
+	margin: 0 0 0.75rem 0;
+	font-size: 1.25rem;
+	font-weight: var(--satakunta-events-title-weight);
+	line-height: 1.3;
+}
+
+.event-popover__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 0.75rem;
+}
+
+.event-popover__meta-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+
+	svg {
+		flex-shrink: 0;
+	}
+}
+
+.event-popover__description {
+	margin-bottom: 1rem;
+	line-height: 1.6;
+	white-space: pre-line;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+
+	p {
+		margin: 0 0 0.5rem 0;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+}
+
+.event-popover__event-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-weight: 600;
+	color: var(--satakunta-events-brand-color);
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	svg {
+		flex-shrink: 0;
+	}
+}

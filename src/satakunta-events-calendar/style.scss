@@ -1,0 +1,416 @@
+/**
+ * Frontend and editor styles for the Events Calendar block.
+ */
+
+// Import List block styles for EventCard/EventRow components
+// (includes shared variables)
+@use "../satakunta-events-list/style";
+
+// Import react-datepicker styles
+@import "react-datepicker/dist/react-datepicker.css";
+
+.satakunta-events-list__container--list {
+	gap: 1rem;
+
+	.event-row {
+		background-color: #fff;
+		border-radius: var(--satakunta-events-card-radius);
+
+		.event-row__content {
+			padding: 0.5rem 0;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+
+			.event-row__title,
+			.event-row__time {
+				margin-bottom: 0;
+			}
+		}
+
+		@media only screen and (max-width: 768px) {
+			gap: 0.5rem;
+			flex-direction: column;
+
+			.event-row__image {
+				width: 100%;
+				height: auto;
+			}
+
+			.event-row__content {
+				padding: 0 1rem 0.5rem 1rem;
+			}
+		}
+	}
+}
+
+.wp-block-satakunta-events-calendar {
+	container-type: inline-size;
+	container-name: events-block;
+	width: 100%;
+	max-width: 100%;
+}
+
+// Calendar Container
+.satakunta-events-calendar__container {
+	width: 100%;
+	max-width: 100%;
+}
+
+// Content type toggle (Tapahtumat / Harrastukset pills, contentType "both")
+.satakunta-events-calendar__type-toggle {
+	display: flex;
+	gap: 0.75rem;
+	margin-bottom: 1.5rem;
+}
+
+.satakunta-events-calendar__type-btn {
+	padding: 0.5rem 1.5rem;
+	font-weight: 600;
+	border: 2px solid var(--satakunta-events-form-color);
+	border-radius: 999px;
+	background-color: #fff;
+	color: var(--satakunta-events-form-color);
+	cursor: pointer;
+	transition: all 0.2s ease;
+	white-space: nowrap;
+
+	&:hover {
+		// Explicit background wins over theme button:hover styles
+		background-color: #fff;
+		border-color: var(--satakunta-events-form-color-hover);
+		color: var(--satakunta-events-form-color-hover);
+	}
+
+	&:focus {
+		// Same brand focus treatment as the filter inputs
+		outline: none;
+		background-color: #fff;
+		border-color: var(--satakunta-events-brand-color);
+		box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+		color: var(--satakunta-events-form-color);
+	}
+
+	&--active {
+		background-color: var(--satakunta-events-form-color-active);
+		border-color: var(--satakunta-events-form-color-active);
+		color: #fff;
+
+		&:hover {
+			background-color: var(--satakunta-events-form-color-hover);
+			border-color: var(--satakunta-events-form-color-hover);
+			color: #fff;
+		}
+
+		&:focus {
+			background-color: var(--satakunta-events-form-color-active);
+			border-color: var(--satakunta-events-brand-color);
+			box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+			color: #fff;
+		}
+	}
+}
+
+// Filters
+.satakunta-events-calendar__filters {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	align-items: stretch;
+
+	@media (min-width: 769px) {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: flex-end;
+	}
+}
+
+.satakunta-events-calendar__filter-group {
+	width: 100%;
+
+	@media (min-width: 769px) {
+		flex: 1;
+		width: auto;
+	}
+
+	label {
+		display: flex;
+		align-items: center;
+		font-size: 1rem;
+		font-weight: 600;
+		margin-bottom: 0.25rem;
+	}
+
+	select,
+	input[type="text"],
+	.satakunta-events-calendar__datepicker {
+		appearance: none;
+		background-color: #fff;
+		border: 2px solid var(--satakunta-events-form-color);
+		padding: 0.5rem;
+		font-weight: 500;
+		width: 100%;
+		box-sizing: border-box;
+
+		&:focus {
+			outline: none;
+			border-color: var(--satakunta-events-brand-color);
+			box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+		}
+	}
+
+	select {
+		background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.5rem center;
+		background-size: 1.25rem;
+		padding-right: 2rem;
+	}
+
+	&--search {
+
+		@media (min-width: 769px) {
+			flex: 1;
+		}
+	}
+}
+
+// Actions
+.satakunta-events-calendar__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	padding-bottom: 1.5rem;
+	border-bottom: 2px solid var(--satakunta-events-form-color);
+	align-items: stretch;
+
+	@media (min-width: 769px) {
+		flex-direction: row;
+		align-items: center;
+		justify-content: flex-end;
+	}
+
+	.satakunta-events-calendar__actions-left {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+
+		@media (min-width: 769px) {
+			flex-direction: row;
+			justify-content: flex-start;
+			width: auto;
+		}
+	}
+
+	.satakunta-events-calendar__button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1rem;
+		font-weight: 600;
+		border: 2px solid var(--satakunta-events-form-color);
+		border-radius: 0;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		white-space: nowrap;
+		background-color: #fff;
+		color: var(--satakunta-events-form-color);
+
+		&:hover,
+		&:focus {
+			background-color: #fff;
+			border-color: var(--satakunta-events-form-color-hover);
+			color: var(--satakunta-events-form-color-hover);
+		}
+
+		&:active {
+			background-color: #fff;
+			border-color: var(--satakunta-events-form-color-active);
+			color: var(--satakunta-events-form-color-active);
+		}
+
+		&--primary {
+			background-color: var(--satakunta-events-form-color);
+			border-color: var(--satakunta-events-form-color);
+			color: #fff;
+
+			&:hover,
+			&:focus {
+				background-color: var(--satakunta-events-form-color-hover);
+				border-color: var(--satakunta-events-form-color-hover);
+				color: #fff;
+			}
+
+			&:active {
+				background-color: var(--satakunta-events-form-color-active);
+				border-color: var(--satakunta-events-form-color-active);
+				color: #fff;
+			}
+		}
+	}
+
+	// Layout Toggle
+	.satakunta-events-calendar__layout-toggle {
+		display: none;
+		border: 2px solid var(--satakunta-events-form-color);
+		overflow: hidden;
+
+		@media (min-width: 768px) {
+			display: flex;
+		}
+	}
+
+	.satakunta-events-calendar__layout-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 42px;
+		height: 42px;
+		padding: 0;
+		background: #fff;
+		border: none;
+		border-radius: 0;
+		color: var(--satakunta-events-form-color);
+		cursor: pointer;
+		transition: all 0.2s ease;
+
+		&:not(:last-child) {
+			border-right: 2px solid var(--satakunta-events-form-color);
+		}
+
+		&:hover {
+			background-color: #f5f5f5;
+			color: var(--satakunta-events-form-color-hover);
+		}
+
+		&:active {
+			background-color: #eee;
+			color: var(--satakunta-events-form-color-active);
+		}
+
+		&--active {
+			background-color: var(--satakunta-events-form-color);
+			color: #fff;
+
+			&:hover {
+				background-color: var(--satakunta-events-form-color-hover);
+				color: #fff;
+			}
+
+			&:active {
+				background-color: var(--satakunta-events-form-color-active);
+				color: #fff;
+			}
+		}
+	}
+}
+
+// React DatePicker Customizations
+.react-datepicker-wrapper {
+	width: 100%;
+}
+
+.react-datepicker-popper {
+	// Override inline style (top: 0) set by Popper.js to position below input
+	top: 32px !important;
+	z-index: 10;
+}
+
+.react-datepicker {
+	font-family: inherit;
+	border: 1px solid var(--satakunta-events-form-color);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.react-datepicker__header {
+	background-color: #fff;
+	border-bottom: 1px solid var(--satakunta-events-form-color);
+	padding: 0;
+}
+
+// Custom header with flexbox
+.react-datepicker .datepicker-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.5rem;
+	gap: 0.5rem;
+
+	.datepicker-header__month {
+		font-weight: 600;
+		font-size: 1rem;
+		text-transform: capitalize;
+	}
+
+	.datepicker-header__nav {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		background: none;
+		cursor: pointer;
+		color: var(--satakunta-events-form-color);
+
+		&:hover,
+		&:focus,
+		&:active {
+			background-color: #f0f0f0;
+			border: none;
+			color: var(--satakunta-events-form-color);
+		}
+
+		&:disabled {
+			opacity: 0.3;
+			cursor: not-allowed;
+		}
+	}
+}
+
+.react-datepicker__month-container {
+	padding: 0.25rem;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--keyboard-selected {
+	background-color: var(--satakunta-events-brand-color) !important;
+	color: #fff !important;
+
+	&:hover {
+		background-color: var(--satakunta-events-brand-color-hover) !important;
+	}
+}
+
+// Override the semi-transparent selecting range style
+.react-datepicker__day--in-selecting-range:not(
+	.react-datepicker__day--in-range,
+	.react-datepicker__month-text--in-range,
+	.react-datepicker__quarter-text--in-range,
+	.react-datepicker__year-text--in-range
+) {
+	background-color: var(--satakunta-events-brand-color) !important;
+	color: #fff !important;
+}
+
+.react-datepicker__close-icon {
+	padding-right: 1rem;
+	border: 0;
+
+	&:hover,
+	&:focus,
+	&:active {
+		border: 0;
+	}
+
+	&::after {
+		background-color: var(--satakunta-events-form-color);
+	}
+}

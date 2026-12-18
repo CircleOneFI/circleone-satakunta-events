@@ -1,0 +1,190 @@
+=== CircleOne Satakunta Events -tapahtumat ===
+Contributors: teemujonkkari
+Tags: events, gutenberg, blocks, satakunta, tapahtumat
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.4
+Stable tag: 3.0.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Näyttää Satakunta Events -palvelun tapahtumat ja harrastukset lohkoina: lista, kalenteri ja tapahtumasivu.
+
+== Description ==
+
+**Lisäosa tarvitsee CircleOnen maksullisen rajapinnan käyttöoikeuden.** Tapahtumat haetaan CircleOnen ylläpitämästä rajapinnasta, ja lohkot toimivat vain sivustolla, jolle käyttöoikeus on myönnetty. Lisätietoa: https://circleone.fi/docs/satakunta-events-tapahtumalohkot-esittely.html
+
+CircleOne Satakunta Events -tapahtumat näyttää Satakunta Events -palvelun tapahtumat ja harrastukset sivuston omina lohkoina. Tapahtumia ei tallenneta WordPressiin, joten järjestäjän tekemä muutos näkyy sivustolla ilman ylläpitoa.
+
+**Lohkot:**
+
+* **Tapahtumalista**: ruudukko tai lista, rajaukset ja sivutus
+* **Tapahtumakalenteri**: päivämäärän mukaan selattava näkymä, aikaväli ja tekstihaku
+* **Tapahtumasivu**: yksittäisen tapahtuman tiedot omalla sivullaan
+
+**Ominaisuudet:**
+
+* Tapahtumat tai harrastukset, kalenterissa myös molemmat
+* Rajaus kunnan, kategorian, kohderyhmän ja tekstihaun mukaan
+* Viisi kieltä (fi, sv, en, de, uk); lohkot seuraavat sivun kieltä
+* Tapahtuman tiedot ponnahdusnäkymässä tai tapahtumasivulla
+* Päivitykset WordPressin päivitysnäkymään GitHub-julkaisuista
+
+Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen tuote.
+
+== Installation ==
+
+1. Lataa circleone-satakunta-events.zip osoitteesta https://github.com/CircleOneFI/circleone-satakunta-events/releases/latest
+2. Asenna se kohdasta Lisäosat > Lisää lisäosa > Lataa lisäosa ja ota käyttöön
+3. Lisää lohkot sivuille editorissa
+
+Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
+
+== Changelog ==
+
+= 3.0.0 =
+* Renamed to CircleOne Satakunta Events -tapahtumat. The plugin folder and main file are now circleone-satakunta-events, so a site that has Satakunta Events Blocks installs this version as a new plugin: deactivate the old plugin, install and activate this one, then delete the old one. Blocks and their settings stay as they are.
+* License changed to GPL-2.0-or-later. The source is public at github.com/CircleOneFI/circleone-satakunta-events. Using the blocks still requires access to the CircleOne events API.
+* Updates come from the public GitHub releases without an access token. The bundled plugin-update-checker library is gone.
+* Requires WordPress 7.2 and PHP 8.4.
+
+
+= 2.15.0 =
+* New setting "Näytä pikatiedot otsikon alla" on the Single Event block: hides the row of date, time, audiences and price under the title. On by default.
+* New setting "Näytä pikatiedot ponnahdusikkunassa" on the Events List and Events Calendar blocks: hides the same row in the event popup. On by default.
+* Hiding the row leaves no empty space under the event page title.
+
+= 2.14.0 =
+* The page language now decides what every block shows: the Events List and Events Calendar blocks no longer have a language setting. They follow the page language on multilingual sites and otherwise the site language, as the Single Event block already did. The editor preview follows the page being edited.
+* Fixed: on a page with only the Events Calendar block, event links always led to the Finnish event page. They now lead to the event page of the page's language.
+* Each language has its own event page and events list page: the Polylang translation when linked, otherwise a page at the language's default address (event/events, evenemanget/evenemang, veranstaltung/veranstaltungen, захід/події), otherwise the Finnish page. The "Back to events" link follows the same rule.
+* Opening the event page without an event now redirects to the events list of the same language.
+
+= 2.13.2 =
+* Single event pages cache the event data for three hours instead of one, matching the events API.
+
+= 2.13.1 =
+* Fixed: event pages returned "403 Forbidden" on hosts whose firewall blocks base64-encoded ids such as system:... Event links now carry the id as plain text (for example ?e=system.abc123). Older base64 links keep working.
+
+= 2.13.0 =
+* Cached event data is cleared automatically when the plugin is updated, so a new version never shows event details cached by the previous one.
+
+= 2.12.0 =
+* Single Event block: the municipality filter now matches the event's municipality from the API, so events entered with a street address as the venue are no longer hidden.
+* Single Event block: the language setting is gone. The block follows the page language on multilingual sites and otherwise the site language.
+* Any site language is accepted. Texts without a translation fall back to English instead of Finnish.
+* Requires the events API 1.20.0 or newer.
+
+= 2.11.0 =
+* Event titles are now real links, so keyboard navigation, middle-click and "open in new tab" work on event cards.
+* On multilingual (Polylang) sites, event links and the "Back to events" link stay in the visitor's language.
+* Removed the unused poster layout from the Events List block.
+* Build tooling updated to wp-scripts 36 and Vitest, including a webpack fix for production bundles.
+
+= 2.10.4 =
+* Tested with WordPress 7.1.
+
+= 2.10.3 =
+* Events and hobbies whose time is 00.00 now show only the date.
+
+= 2.10.2 =
+* Tested with WordPress 7.0.4.
+
+= 2.10.1 =
+* Maintenance release, no user-facing changes.
+
+= 2.10.0 =
+* Added a plugin icon, shown in the update notice and plugin details.
+
+= 2.9.4 =
+* Fixed: single event pages still showed "event not found" on live sites after 2.9.3. Please update to 2.9.4.
+
+= 2.9.3 =
+* Fixed: single event pages showed "event not found" for every event since 2.8.0. Event links now open correctly again. Please update to 2.9.3.
+
+= 2.9.2 =
+* Fixes the 2.9.1 update package: the event list stopped loading on some sites because the package contained wrong files. Please update to 2.9.2.
+
+= 2.9.1 =
+* Fixed: the calendar's category and target group dropdowns now show their options in the block's language instead of always Finnish
+
+= 2.9.0 =
+* The public calendar and list views are now fully translated: filter labels, buttons, the Tapahtumat/Harrastukset toggle, date picker and all other texts follow the block's language setting (Finnish, Swedish, English, German, Ukrainian)
+* On sites using Polylang or WPML, blocks automatically follow the page language, and the event page loads its content and search-engine metadata in that language
+* Fixed: events priced only through the ticket system now show their price in the list popup too
+* Times are shown consistently everywhere (e.g. 09.30), and multi-day ranges within the same year no longer repeat the year
+
+= 2.8.0 =
+* Blocks can now show hobbies (harrastukset) in addition to events: choose Tapahtumat, Harrastukset, or in the calendar block Molemmat, which gives visitors a toggle between the two
+* Hobbies have their own category and target group filters (85 hobby categories, e.g. Tanssi, Jumppa, Golf)
+* Hobby links open on the event page just like events
+* The event page loads noticeably faster and shows full content to search engines: it is now rendered on the server without JavaScript
+* Event pages now work correctly with The SEO Framework and Yoast SEO: page title, description and share image come from the event
+* Fixed: the municipality restriction (KUNNAT) on the event page never matched any event and showed "not found": it now filters by the event's city
+* Fixed: address no longer shown twice in event details
+* Now requires WordPress 7.0 and PHP 8.3
+
+= 2.7.0 =
+* Added German and Ukrainian as language options for all blocks
+* Event detail labels (time, location, price, categories, etc.) are now shown in the selected language: previously they were always in Finnish
+* Dates and times are formatted according to the selected language
+
+= 2.6.0 =
+* Events List now shows multi-day events only on their start day, so ongoing exhibitions and long events no longer fill the top of the list
+* Events Calendar is unchanged and still shows multi-day events for their whole duration
+
+= 2.5.1 =
+* Fix pagination arrow buttons not scrolling to top of block on page change
+
+= 2.5.0 =
+* Add location whitelist filter to single event block: show "not found" message if event is not in allowed towns
+* Add bounding box (bbox) filter to events list block for geographic area filtering
+
+= 2.4.4 =
+* Add smooth scroll to top with offset when pagination is clicked
+* Automatically scrolls to the top of the block when navigating between pages
+* Includes 120px offset to account for sticky headers and navigation bars
+* Applies to both Events List and Events Calendar blocks
+
+= 2.4.3 =
+* Reorder event info fields - ticket and virtual event links now appear directly after price
+* Improved information hierarchy for better user experience
+
+= 2.4.2 =
+* Fix ticket URL display in event info using correct API field name (url instead of infoUrl)
+* Add support for virtual event links (virtualEventUrl field)
+* Fix EventPopover console error when closing (InvalidStateError)
+* Disable semantic-release workflow in favor of manual releases
+
+= 2.4.1 =
+* Display ticket and virtual event URLs in event info
+
+= 2.4.0 =
+* Use auto-fill grid columns for classic-grid layout (responsive improvements)
+* Fix datepicker popper positioning in calendar view
+* Add form-color hover and active states for better accessibility
+* Add comprehensive technical documentation
+* Add focused architecture and security overview
+* Update README with release workflow and SBOM compliance
+
+= 2.3.2 =
+* Update tested WordPress version to 6.9
+
+= 2.3.1 =
+* Update license to all rights reserved
+
+= 2.3.0 =
+* Create clean plugin zip for releases (automated packaging without dev dependencies)
+
+= 2.2.0 =
+* Add GitHub token for private repo update checks (enables automatic updates)
+
+= 2.1.1 =
+* Correct plugin header indentation
+
+= 2.1.0 =
+* Add automatic updates and semantic-release (automated version bumping)
+* Update tested WordPress version to 6.8
+* Handle peer dependency conflicts in SBOM workflow
+* Use npm install instead of npm ci in workflow
+

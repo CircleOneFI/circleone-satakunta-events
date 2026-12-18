@@ -1,0 +1,177 @@
+/**
+ * Editor-only styles for the Events Calendar block.
+ */
+
+// Import shared list styles for EventCard/EventRow components
+@use "../satakunta-events-list/style";
+
+.satakunta-events-calendar--editor {
+	container-type: inline-size;
+	container-name: events-block;
+	background: #f9f9f9;
+	padding: 1.5rem;
+	border: 1px solid #e0e0e0;
+}
+
+.satakunta-events-calendar__editor-preview {
+	position: relative;
+}
+
+// Filters placeholder
+.satakunta-events-calendar__editor-type-hint {
+	margin-bottom: 1rem;
+	padding: 0.5rem 0.75rem;
+	background-color: #f0f0f0;
+	border-left: 4px solid #949494;
+	font-size: 0.8125rem;
+	color: #555;
+}
+
+.satakunta-events-calendar__editor-filters {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.satakunta-events-calendar__editor-filter {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+
+	span {
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: #333;
+	}
+}
+
+.satakunta-events-calendar__editor-select,
+.satakunta-events-calendar__editor-input {
+	padding: 0.5rem;
+	border: 2px solid #111;
+	background: #fff;
+	font-size: 0.875rem;
+	color: #666;
+}
+
+// Actions placeholder
+.satakunta-events-calendar__editor-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-bottom: 1.5rem;
+	margin-bottom: 1.5rem;
+	border-bottom: 2px solid #111;
+}
+
+.satakunta-events-calendar__editor-buttons {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.satakunta-events-calendar__editor-btn {
+	padding: 0.5rem 1rem;
+	font-weight: 600;
+	border: 2px solid #111;
+	background: #fff;
+	cursor: default;
+
+	&--primary {
+		background: #111;
+		color: #fff;
+	}
+}
+
+.satakunta-events-calendar__editor-toggle {
+	display: flex;
+	border: 2px solid #111;
+
+	span {
+		padding: 0.5rem;
+		font-size: 0.875rem;
+		line-height: 1;
+		color: #111;
+
+		&.active {
+			background: #111;
+			color: #fff;
+		}
+
+		&:not(:last-child) {
+			border-right: 2px solid #111;
+		}
+	}
+}
+
+// Loading/Error/Empty states
+.satakunta-events-calendar__editor-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	padding: 3rem;
+	color: #666;
+}
+
+.satakunta-events-calendar__editor-error {
+	padding: 2rem;
+	text-align: center;
+	color: #dc2626;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+}
+
+.satakunta-events-calendar__editor-empty {
+	padding: 2rem;
+	text-align: center;
+	color: #666;
+	background: #f5f5f5;
+}
+
+// Pagination placeholder
+.satakunta-events-calendar__editor-pagination {
+	display: flex;
+	justify-content: center;
+	gap: 0.25rem;
+	margin-top: 2rem;
+}
+
+.satakunta-events-calendar__editor-page-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	border: 2px solid #111;
+	border-radius: 0;
+	background: #111;
+	color: #fff;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1;
+	cursor: default;
+
+	&.active {
+		background: #fff;
+		color: #111;
+	}
+}
+
+.satakunta-events-calendar__editor-ellipsis {
+	padding: 0 0.5rem;
+	font-weight: 600;
+}
+
+// Language badge
+.satakunta-events-calendar__editor-badge {
+	position: absolute;
+	top: -0.5rem;
+	right: -0.5rem;
+	padding: 0.25rem 0.75rem;
+	background: #111;
+	color: #fff;
+	font-size: 0.75rem;
+	font-weight: 600;
+	z-index: 10;
+}

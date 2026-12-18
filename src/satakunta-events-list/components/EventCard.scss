@@ -1,0 +1,92 @@
+/**
+ * EventCard Component Styles
+ */
+
+.event-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--satakunta-events-card-bg);
+	border-radius: var(--satakunta-events-card-radius);
+	overflow: hidden;
+	gap: 0.5rem;
+
+	// The title link is the interactive element; show its focus ring on the card
+	&:has(.event-card__link:focus-visible) {
+		outline: 2px solid var(--satakunta-events-brand-color);
+		outline-offset: 2px;
+	}
+}
+
+.event-card__image-wrapper {
+	aspect-ratio: 16/10;
+	overflow: hidden;
+	background: #f0f0f0;
+}
+
+.event-card__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.event-card__content {
+	padding: 0 1rem 0.5rem 1rem;
+	flex: 1;
+	gap: 0.5rem;
+	display: flex;
+	flex-direction: column;
+
+	.event-card--no-image & {
+		padding: 0;
+	}
+}
+
+.event-card__title {
+	margin: 0;
+	font-size: var(--satakunta-events-title-size);
+	font-weight: var(--satakunta-events-title-weight);
+	line-height: 1.3;
+	color: var(--satakunta-events-brand-color);
+}
+
+// Stretched link: the whole card is the click target of the title link
+.event-card__link {
+	color: inherit;
+	text-decoration: none;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:hover,
+	&:focus-visible {
+		text-decoration: underline;
+		color: var(--satakunta-events-brand-color-hover);
+	}
+}
+
+.event-card__time {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-size: var(--satakunta-events-meta-size);
+	color: var(--satakunta-events-meta-color);
+}
+
+.event-card__location {
+	font-size: var(--satakunta-events-meta-size);
+	color: var(--satakunta-events-meta-color);
+}
+
+.event-card__description {
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.5;
+	flex: 1;
+}

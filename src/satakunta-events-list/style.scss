@@ -1,0 +1,141 @@
+/**
+ * Satakunta Events List Block Styles
+ *
+ * Applied both in the editor and on the frontend.
+ */
+
+@use "../shared/variables";
+@use "../shared/components/BlurImage";
+@use "../shared/components/Tag";
+@use "../shared/components/EventInfo";
+
+/* Component imports */
+@use "./components/EventCard";
+@use "./components/EventRow";
+@use "./components/EventPopover";
+@use "./components/Pagination";
+@use "./components/LoadingSkeleton";
+@use "../shared/components/EventDetails";
+
+/* ===== BLOCK WRAPPER ===== */
+.wp-block-satakunta-events-list {
+	container-type: inline-size;
+	container-name: events-block;
+	width: 100%;
+}
+
+.satakunta-events-list__wrapper {
+	width: 100%;
+}
+
+.satakunta-events-list__meta {
+	margin-bottom: 1rem;
+	font-size: var(--satakunta-events-meta-size);
+	color: var(--satakunta-events-meta-color);
+}
+
+/* ===== CONTAINER LAYOUTS ===== */
+.satakunta-events-list__container {
+	width: 100%;
+}
+
+/* Classic Grid Layout - auto-fill responsive columns */
+.satakunta-events-list__container--classic-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+}
+
+@container events-block (min-width: 500px) {
+
+	.satakunta-events-list__container--classic-grid {
+		grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	}
+}
+
+/* List Layout - vertical single column */
+.satakunta-events-list__container--list {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+}
+
+/* ===== COMMON TAG STYLES ===== */
+.event-audience-tags,
+.event-keywords-tags,
+.event-card__audience-tags,
+.event-card__keyword-tags,
+.event-row__audience-tags,
+.event-row__keyword-tags {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.event-tag,
+.event-card__tag,
+.event-row__tag {
+	background-color: var(--satakunta-events-tag-background-color);
+	padding: 0.2rem 0.5rem;
+	font-size: 0.8rem;
+	border-radius: 0.25rem;
+}
+
+/* ===== MOBILE SLIDER MODE ===== */
+@container events-block (max-width: 500px) {
+
+	.satakunta-events-list__container--mobile-slider {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 1rem;
+		gap: 1rem;
+		padding-bottom: 1rem;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+
+		&::-webkit-scrollbar {
+			display: none;
+		}
+
+		.event-card {
+			flex: 0 0 85%;
+			scroll-snap-align: start;
+		}
+	}
+}
+
+/* ===== ERROR AND EMPTY STATES ===== */
+.satakunta-events-list__empty {
+	padding: 3rem;
+	text-align: center;
+	background: #fff;
+	border-radius: var(--satakunta-events-card-radius);
+
+	p {
+		margin: 0;
+	}
+}
+
+.satakunta-events-list__error {
+	color: #c00;
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 400;
+}
+
+/* ===== VIEW TRANSITIONS ===== */
+@supports (view-transition-name: test) {
+
+	.event-card__image,
+	.event-row__image,
+	.event-popover__image {
+		contain: layout;
+	}
+
+	::view-transition-old(event-image-*),
+	::view-transition-new(event-image-*) {
+		animation-duration: 0.25s;
+	}
+}

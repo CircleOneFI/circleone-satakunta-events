@@ -1,0 +1,8 @@
+{
+	"dev": {
+		"apiUrl": "http://localhost:8787"
+	},
+	"prod": {
+		"apiUrl": "https://se-api.c1x.fi"
+	}
+}

@@ -1,0 +1,109 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "satakunta-events/list",
+	"version": "0.1.0",
+	"title": "Tapahtumalista",
+	"category": "satakunta-events",
+	"icon": "list-view",
+	"description": "Display events in a grid or list view with popover preview.",
+	"keywords": [ "events", "list", "satakunta", "grid" ],
+	"attributes": {
+		"contentType": {
+			"type": "string",
+			"default": "events",
+			"enum": [ "events", "activities" ]
+		},
+		"eventsPerPage": {
+			"type": "number",
+			"default": 12
+		},
+		"skip": {
+			"type": "number",
+			"default": 0
+		},
+		"selectedLocations": {
+			"type": "array",
+			"default": []
+		},
+		"keyword": {
+			"type": "string",
+			"default": ""
+		},
+		"audience": {
+			"type": "string",
+			"default": ""
+		},
+		"textSearch": {
+			"type": "string",
+			"default": ""
+		},
+		"language": {
+			"type": "string",
+			"default": "fi",
+			"enum": [ "fi", "sv", "en", "de", "uk" ]
+		},
+		"displayMode": {
+			"type": "string",
+			"default": "classic_grid",
+			"enum": [ "classic_grid", "list" ]
+		},
+		"showImages": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLocation": {
+			"type": "boolean",
+			"default": true
+		},
+		"showKeywords": {
+			"type": "boolean",
+			"default": false
+		},
+		"showAudience": {
+			"type": "boolean",
+			"default": false
+		},
+		"showPagination": {
+			"type": "boolean",
+			"default": false
+		},
+		"mobileSlider": {
+			"type": "boolean",
+			"default": false
+		},
+		"openInPopup": {
+			"type": "boolean",
+			"default": true
+		},
+		"showEventPageLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"showQuickInfo": {
+			"type": "boolean",
+			"default": true
+		},
+		"bbox": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"textdomain": "circleone-satakunta-events",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

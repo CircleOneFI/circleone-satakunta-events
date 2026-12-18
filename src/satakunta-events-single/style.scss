@@ -1,0 +1,117 @@
+/**
+ * Frontend and editor styles for the Single Event block.
+ */
+
+@use "../shared/variables";
+@use "../shared/components/BlurImage";
+@use "../shared/components/EventDetails";
+@use "../shared/components/EventInfo";
+@use "../shared/components/Tag";
+
+.wp-block-satakunta-events-single {
+	width: 100%;
+	max-width: 860px;
+	margin: 2rem auto;
+}
+
+/* Server-rendered image: CSS-only fade-in replacing the React blur-up */
+.blur-image--ssr .blur-image__img {
+	opacity: 1;
+	animation: satakunta-blur-image-fade 0.4s ease;
+}
+
+@keyframes satakunta-blur-image-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+/* Error and Not Found States */
+.satakunta-events-single__error,
+.satakunta-events-single__not-found {
+
+	a {
+		color: var(--satakunta-events-brand-color);
+		text-decoration: none;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+.satakunta-events-single__error {
+	background: #fff5f5;
+
+	p {
+		color: #c00;
+	}
+}
+
+/* Single Event block overrides for EventDetails */
+.wp-block-satakunta-events-single {
+
+	.event-details__hero-content {
+		padding: 2rem 0;
+	}
+
+	.event-details__title {
+		text-align: left;
+	}
+
+	.event-details__quick-info {
+		justify-content: flex-start;
+	}
+
+	.event-details__content-container {
+		padding: 0;
+	}
+
+	.event-details__hero-image-wrapper {
+		border-radius: 8px;
+	}
+
+	.event-details__info-grid {
+		gap: 1.5rem;
+	}
+
+	.event-details__info-content {
+		gap: 0.25rem;
+	}
+}
+
+/* Back Link */
+.satakunta-events-single__back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	margin-bottom: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--satakunta-events-brand-color);
+
+	&:hover {
+		text-decoration: underline;
+	}
+
+	svg {
+		flex-shrink: 0;
+	}
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+
+	.wp-block-satakunta-events-single {
+
+		.event-details__quick-info {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.event-details__hero-content {
+			padding: 1.5rem 0;
+		}
+	}
+}

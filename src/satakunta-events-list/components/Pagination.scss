@@ -1,0 +1,90 @@
+/**
+ * Pagination Component Styles
+ */
+
+.events-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 2rem;
+	flex-wrap: wrap;
+
+	.events-pagination__pages {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.events-pagination__page {
+		min-width: 36px;
+		height: 36px;
+		padding: 0.5rem;
+		background-color: transparent;
+		border: 2px solid var(--satakunta-events-form-color);
+		border-radius: 0;
+		color: var(--satakunta-events-form-color);
+		cursor: pointer;
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1;
+		transition: all 0.2s ease;
+
+		&:hover:not(:disabled) {
+			background-color: transparent;
+			border-color: var(--satakunta-events-form-color-hover);
+			color: var(--satakunta-events-form-color-hover);
+		}
+
+		&:active:not(:disabled) {
+			border-color: var(--satakunta-events-form-color-active);
+			color: var(--satakunta-events-form-color-active);
+		}
+
+		&--current,
+		&--current:hover,
+		&--current:active,
+		&--current:focus {
+			background-color: var(--satakunta-events-form-color);
+			color: #fff;
+			border: 2px solid var(--satakunta-events-form-color);
+		}
+	}
+
+	.events-pagination__arrow {
+		min-width: 36px;
+		height: 36px;
+		padding: 0.5rem;
+		background-color: transparent;
+		border: 2px solid var(--satakunta-events-form-color);
+		border-radius: 0;
+		color: var(--satakunta-events-form-color);
+		cursor: pointer;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1;
+		transition: all 0.2s ease;
+
+		&:hover:not(:disabled) {
+			background-color: transparent;
+			border-color: var(--satakunta-events-form-color-hover);
+			color: var(--satakunta-events-form-color-hover);
+		}
+
+		&:active:not(:disabled) {
+			border-color: var(--satakunta-events-form-color-active);
+			color: var(--satakunta-events-form-color-active);
+		}
+
+		&:disabled,
+		&--disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+	}
+
+	.events-pagination__ellipsis {
+		padding: 0 0.5rem;
+		color: var(--satakunta-events-meta-color);
+	}
+}

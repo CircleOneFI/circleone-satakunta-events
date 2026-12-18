@@ -1,0 +1,44 @@
+/**
+ * Shared CSS Variables for Satakunta Events Blocks
+ */
+
+:root {
+
+	/* Brand Colors */
+	--satakunta-events-brand-color: #c36;
+	--satakunta-events-brand-color-hover: #a52a2a;
+	--satakunta-events-form-color: #111;
+	--satakunta-events-form-color-hover: #333;
+	--satakunta-events-form-color-active: #000;
+
+	/* Tag Colors */
+	--satakunta-events-tag-background-color: #f7f8f9;
+
+	/* Card Variables */
+	--satakunta-events-card-bg: #fff;
+	--satakunta-events-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	--satakunta-events-card-radius: 0;
+
+	/* Typography */
+	--satakunta-events-title-size: 1.125rem;
+	--satakunta-events-title-weight: 600;
+	--satakunta-events-meta-size: 0.875rem;
+	--satakunta-events-meta-color: inherit;
+
+	/* Skeleton */
+	--satakunta-events-skeleton-color: #f7f8f9;
+	--satakunta-events-skeleton-color-alt: #eef0f2;
+	--satakunta-events-skeleton-duration: 2.5s;
+
+	/* Popover */
+	--satakunta-events-popover-bg: #fff;
+	--satakunta-events-popover-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+	--satakunta-events-popover-max-width: 600px;
+	--satakunta-events-popover-backdrop-bg: rgba(0, 0, 0, 0.5);
+	--satakunta-events-popover-backdrop-blur: blur(4px);
+	--satakunta-events-popover-font-size: 0.9rem;
+
+	/* List */
+	--satakunta-events-list-title-size: 1rem;
+	--satakunta-events-list-font-size: 0.9rem;
+}
