@@ -47,6 +47,8 @@ Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lo
 * License changed to GPL-2.0-or-later. The source is public at github.com/CircleOneFI/circleone-satakunta-events. Using the blocks still requires access to the CircleOne events API.
 * Updates come from the public GitHub releases without an access token. The bundled plugin-update-checker library is gone.
 * Requires WordPress 7.2 and PHP 8.4.
+* Security: ticket and stream links in the event popup accept only web addresses (http or https), and the image placeholder only a base64 image.
+* Build tools and bundled libraries updated.
 
 
 = 2.15.0 =

@@ -45,8 +45,12 @@ endif;
 
 $thumbnails  = isset($event->thumbnails) ? $event->thumbnails : null;
 $image_url   = $thumbnails->lg ?? $thumbnails->md ?? '';
-// esc_url() would strip the data: protocol, so validate + esc_attr instead
-$placeholder = isset($event->placeholder) && str_starts_with($event->placeholder, 'data:image/')
+// esc_url() would strip the data: protocol, so validate + esc_attr instead.
+// The strict form keeps a value from closing the CSS url() (same rule as
+// safePlaceholder() in src/shared/utils/safeUrl.js).
+$placeholder = isset($event->placeholder)
+	&& is_string($event->placeholder)
+	&& 1 === preg_match('#^data:image/(?:png|jpe?g|webp|gif|avif);base64,[A-Za-z0-9+/]+={0,2}$#', $event->placeholder)
 	? $event->placeholder
 	: '';
 $audience    = array_filter((array) ($event->audience ?? array()));

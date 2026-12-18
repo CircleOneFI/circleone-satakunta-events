@@ -51,4 +51,15 @@ describe( 'normalizeEvent', () => {
 			phone: '',
 		} );
 	} );
+
+	it( 'keeps only web addresses in the links and a base64 image as the placeholder', () => {
+		const vm = normalizeEvent( {
+			url: 'javascript:alert(1)',
+			virtualEventUrl: 'https://striimi.example/live',
+			placeholder: 'data:image/png;base64,AAAA);color:red',
+		} );
+		expect( vm.url ).toBe( '' );
+		expect( vm.virtualEventUrl ).toBe( 'https://striimi.example/live' );
+		expect( vm.placeholder ).toBe( '' );
+	} );
 } );

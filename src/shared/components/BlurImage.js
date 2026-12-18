@@ -4,6 +4,7 @@
  */
 
 import { useState, useCallback } from '@wordpress/element';
+import { safePlaceholder } from '../utils/safeUrl';
 
 /**
  * BlurImage component
@@ -40,9 +41,8 @@ const BlurImage = ( {
 		return null;
 	}
 
-	const wrapperStyle = placeholder
-		? { backgroundImage: `url(${ placeholder })` }
-		: {};
+	const lqip = safePlaceholder( placeholder );
+	const wrapperStyle = lqip ? { backgroundImage: `url(${ lqip })` } : {};
 
 	return (
 		<div
