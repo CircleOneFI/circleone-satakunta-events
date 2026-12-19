@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.1.1
+Stable tag: 3.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,16 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.2.0 =
+* Keyboard focus looks the same everywhere: the Tapahtumat and Harrastukset selector, the search and clear buttons, the layout toggle, the pagination, the cards, the rows, the popover's close button and the back link show one ring. Its colour, width and offset come from the new variables `--satakunta-events-focus-color`, `-focus-width` and `-focus-offset`.
+* The blocks can be turned around for a dark background. Surfaces that were a fixed white follow variables: the list row and the empty result box take `--satakunta-events-card-bg`, the filter fields the new `--satakunta-events-field-bg`, and the text of the event popover the new `--satakunta-events-popover-color`. The README lists the variables a dark site sets together.
+* Event page: the title of the details list is an h2, so the heading levels no longer skip one. New variables for the details list, the radius of the main image, the description and the back link. The details list variables also apply in the popover.
+* The time and place of a list row read `--satakunta-events-meta-color`, as on the card.
+* Fixed: a list row showed the town twice after the place.
+* Fixed: on a narrow window the main image of the event page could load a file that was too small.
+* Without the new variables the blocks look as before, with two differences: the focus ring of the buttons is the brand colour instead of the browser's own, and a site that has set `--satakunta-events-card-bg` gets that colour on list rows too.
+
 
 = 3.1.1 =
 * Fixed: after an update a browser could keep showing the old styles of the Events Calendar block, because the address of its stylesheet did not change between releases. The address now carries the plugin version, so the new styles load right after the update.
