@@ -8,6 +8,7 @@
 	flex-direction: column;
 	background: var(--satakunta-events-card-bg);
 	border-radius: var(--satakunta-events-card-radius);
+	box-shadow: var(--satakunta-events-card-shadow);
 	overflow: hidden;
 	gap: 0.5rem;
 
@@ -47,7 +48,7 @@
 	font-size: var(--satakunta-events-title-size);
 	font-weight: var(--satakunta-events-title-weight);
 	line-height: 1.3;
-	color: var(--satakunta-events-brand-color);
+	color: var(--satakunta-events-title-color, var(--satakunta-events-brand-color));
 }
 
 // Stretched link: the whole card is the click target of the title link
@@ -68,7 +69,8 @@
 	&:hover,
 	&:focus-visible {
 		text-decoration: underline;
-		color: var(--satakunta-events-brand-color-hover);
+		text-decoration-thickness: var(--satakunta-events-title-underline-thickness);
+		color: var(--satakunta-events-title-color-hover, var(--satakunta-events-brand-color-hover));
 	}
 }
 
@@ -76,6 +78,7 @@
 	display: block;
 	margin-bottom: 0.5rem;
 	font-size: var(--satakunta-events-meta-size);
+	font-weight: var(--satakunta-events-time-weight, inherit);
 	color: var(--satakunta-events-meta-color);
 }
 

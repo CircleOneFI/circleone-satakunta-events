@@ -1,5 +1,10 @@
 /**
  * Shared CSS Variables for Satakunta Events Blocks
+ *
+ * Only fixed defaults are declared here. A default that follows another
+ * variable (or the surrounding text) is the fallback of the rule that reads
+ * it instead: declared here it would resolve on :root and stop following a
+ * variable that a theme sets on body or on a block. The README lists both.
  */
 
 :root {
@@ -13,17 +18,48 @@
 
 	/* Tag Colors */
 	--satakunta-events-tag-background-color: #f7f8f9;
+	--satakunta-events-tag-radius: 0.25rem;
+	--satakunta-events-tag-size: 0.8rem;
+	--satakunta-events-tag-padding: 0.2rem 0.5rem;
 
 	/* Card Variables */
 	--satakunta-events-card-bg: #fff;
-	--satakunta-events-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	--satakunta-events-card-shadow: none;
 	--satakunta-events-card-radius: 0;
 
 	/* Typography */
 	--satakunta-events-title-size: 1.125rem;
 	--satakunta-events-title-weight: 600;
+	--satakunta-events-title-underline-thickness: auto;
 	--satakunta-events-meta-size: 0.875rem;
 	--satakunta-events-meta-color: inherit;
+
+	/* Filter fields */
+	--satakunta-events-field-border-width: 2px;
+	--satakunta-events-field-radius: 0;
+	--satakunta-events-field-padding: 0.5rem;
+
+	/* Search and clear buttons, and the line under them */
+	--satakunta-events-button-color: #fff;
+	--satakunta-events-button-secondary-bg: #fff;
+	--satakunta-events-button-radius: 0;
+	--satakunta-events-button-padding: 0.5rem 1rem;
+	--satakunta-events-button-min-height: auto;
+	--satakunta-events-button-weight: 600;
+	--satakunta-events-divider-width: 2px;
+
+	/* Layout toggle and pagination */
+	--satakunta-events-control-border-width: 2px;
+	--satakunta-events-control-selected-color: #fff;
+	--satakunta-events-pagination-size: 36px;
+	--satakunta-events-pagination-radius: 0;
+	--satakunta-events-pagination-font-size: 0.875rem;
+	--satakunta-events-pagination-weight: 600;
+	--satakunta-events-layout-toggle-size: 46px;
+	--satakunta-events-layout-toggle-radius: 0;
+
+	/* A length with its unit: the toggle does arithmetic with it */
+	--satakunta-events-layout-toggle-gap: 0px; /* stylelint-disable-line length-zero-no-unit */
 
 	/* Skeleton */
 	--satakunta-events-skeleton-color: #f7f8f9;

@@ -16,6 +16,9 @@
 		background-color: #fff;
 		border-radius: var(--satakunta-events-card-radius);
 
+		// Keeps the image inside the rounded corners, as the card does
+		overflow: hidden;
+
 		.event-row__content {
 			padding: 0.5rem 0;
 			display: flex;
@@ -147,16 +150,27 @@
 	.satakunta-events-calendar__datepicker {
 		appearance: none;
 		background-color: #fff;
-		border: 2px solid var(--satakunta-events-form-color);
-		padding: 0.5rem;
+		border:
+			var(--satakunta-events-field-border-width) solid
+			var(--satakunta-events-field-border-color, var(--satakunta-events-form-color));
+		border-radius: var(--satakunta-events-field-radius);
+		padding: var(--satakunta-events-field-padding);
 		font-weight: 500;
 		width: 100%;
 		box-sizing: border-box;
 
+		&:hover {
+			border-color: var(--satakunta-events-field-border-color-hover, var(--satakunta-events-field-border-color, var(--satakunta-events-form-color)));
+		}
+
+		// After :hover, so a focused field keeps its focus colour under the pointer
 		&:focus {
-			outline: none;
-			border-color: var(--satakunta-events-brand-color);
-			box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+
+			// The ring is a shadow, which forced colors mode drops: the
+			// transparent outline is what that mode draws instead.
+			outline: 2px solid transparent;
+			border-color: var(--satakunta-events-field-border-color-focus, var(--satakunta-events-brand-color));
+			box-shadow: var(--satakunta-events-field-focus-shadow, 0 0 0 2px var(--satakunta-events-brand-color));
 		}
 	}
 
@@ -165,6 +179,8 @@
 		background-repeat: no-repeat;
 		background-position: right 0.5rem center;
 		background-size: 1.25rem;
+
+		// Room for the arrow, whatever --satakunta-events-field-padding is
 		padding-right: 2rem;
 	}
 
@@ -183,7 +199,9 @@
 	gap: 1rem;
 	margin-bottom: 1.5rem;
 	padding-bottom: 1.5rem;
-	border-bottom: 2px solid var(--satakunta-events-form-color);
+	border-bottom:
+		var(--satakunta-events-divider-width) solid
+		var(--satakunta-events-divider-color, var(--satakunta-events-form-color));
 	align-items: stretch;
 
 	@media (min-width: 769px) {
@@ -209,45 +227,55 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		padding: 0.5rem 1rem;
-		font-weight: 600;
-		border: 2px solid var(--satakunta-events-form-color);
-		border-radius: 0;
+		min-height: var(--satakunta-events-button-min-height);
+		padding: var(--satakunta-events-button-padding);
+		font-weight: var(--satakunta-events-button-weight);
+		border:
+			2px solid
+			var(--satakunta-events-button-secondary-border-color, var(--satakunta-events-form-color));
+		border-radius: var(--satakunta-events-button-radius);
 		cursor: pointer;
 		transition: all 0.2s ease;
 		white-space: nowrap;
-		background-color: #fff;
-		color: var(--satakunta-events-form-color);
+		background-color: var(--satakunta-events-button-secondary-bg);
+		color: var(--satakunta-events-button-secondary-color, var(--satakunta-events-form-color));
+
+		// The pressed state takes the hover variables when a theme sets them,
+		// so a themed button stays readable; otherwise it is form-color-active.
+		&:hover,
+		&:focus,
+		&:active {
+			background-color: var(--satakunta-events-button-secondary-bg-hover, var(--satakunta-events-button-secondary-bg));
+		}
 
 		&:hover,
 		&:focus {
-			background-color: #fff;
-			border-color: var(--satakunta-events-form-color-hover);
-			color: var(--satakunta-events-form-color-hover);
+			border-color: var(--satakunta-events-button-secondary-border-color-hover, var(--satakunta-events-form-color-hover));
+			color: var(--satakunta-events-button-secondary-color-hover, var(--satakunta-events-form-color-hover));
 		}
 
 		&:active {
-			background-color: #fff;
-			border-color: var(--satakunta-events-form-color-active);
-			color: var(--satakunta-events-form-color-active);
+			border-color: var(--satakunta-events-button-secondary-border-color-hover, var(--satakunta-events-form-color-active));
+			color: var(--satakunta-events-button-secondary-color-hover, var(--satakunta-events-form-color-active));
 		}
 
+		// The border follows the background in every state
 		&--primary {
-			background-color: var(--satakunta-events-form-color);
-			border-color: var(--satakunta-events-form-color);
-			color: #fff;
+			background-color: var(--satakunta-events-button-bg, var(--satakunta-events-form-color));
+			border-color: var(--satakunta-events-button-bg, var(--satakunta-events-form-color));
+			color: var(--satakunta-events-button-color);
 
 			&:hover,
 			&:focus {
-				background-color: var(--satakunta-events-form-color-hover);
-				border-color: var(--satakunta-events-form-color-hover);
-				color: #fff;
+				background-color: var(--satakunta-events-button-bg-hover, var(--satakunta-events-form-color-hover));
+				border-color: var(--satakunta-events-button-bg-hover, var(--satakunta-events-form-color-hover));
+				color: var(--satakunta-events-button-color);
 			}
 
 			&:active {
-				background-color: var(--satakunta-events-form-color-active);
-				border-color: var(--satakunta-events-form-color-active);
-				color: #fff;
+				background-color: var(--satakunta-events-button-bg-hover, var(--satakunta-events-form-color-active));
+				border-color: var(--satakunta-events-button-bg-hover, var(--satakunta-events-form-color-active));
+				color: var(--satakunta-events-button-color);
 			}
 		}
 	}
@@ -255,54 +283,95 @@
 	// Layout Toggle
 	.satakunta-events-calendar__layout-toggle {
 		display: none;
-		border: 2px solid var(--satakunta-events-form-color);
-		overflow: hidden;
 
 		@media (min-width: 768px) {
 			display: flex;
 		}
 	}
 
+	// Each button has its own frame. With no gap the frames overlap by the
+	// border width, so the pair reads as one control with one line between.
 	.satakunta-events-calendar__layout-btn {
+		--_gap: var(--satakunta-events-layout-toggle-gap);
+		--_border-width: var(--satakunta-events-control-border-width);
+		--_radius: var(--satakunta-events-layout-toggle-radius);
+
+		// The gap times a large number is 0 without a gap and huge with one:
+		// that switches the overlap and the inner corners between the two.
+		// The arithmetic needs lengths with units. A unitless 0 radius makes
+		// min() invalid, which leaves the inner corners at their initial 0.
+		--_inner-radius: min(var(--_radius), var(--_gap) * 9999);
+
+		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 42px;
-		height: 42px;
+		width: var(--satakunta-events-layout-toggle-size);
+		height: var(--satakunta-events-layout-toggle-size);
 		padding: 0;
-		background: #fff;
-		border: none;
-		border-radius: 0;
-		color: var(--satakunta-events-form-color);
+		background: var(--satakunta-events-control-bg, #fff);
+		border:
+			var(--_border-width) solid
+			var(--satakunta-events-control-border-color, var(--satakunta-events-form-color));
+		border-radius: var(--_radius);
+		color: var(--satakunta-events-control-color, var(--satakunta-events-form-color));
 		cursor: pointer;
 		transition: all 0.2s ease;
 
+		&:not(:first-child) {
+			margin-left: calc(var(--_gap) - max(0px, var(--_border-width) - var(--_gap) * 9999));
+			border-top-left-radius: var(--_inner-radius);
+			border-bottom-left-radius: var(--_inner-radius);
+		}
+
 		&:not(:last-child) {
-			border-right: 2px solid var(--satakunta-events-form-color);
+			border-top-right-radius: var(--_inner-radius);
+			border-bottom-right-radius: var(--_inner-radius);
+		}
+
+		// Above the neighbour, so the shared line takes this button's colour
+		&:hover,
+		&:focus-visible,
+		&--active {
+			z-index: 1;
+		}
+
+		&:hover,
+		&:active {
+			border-color: var(--satakunta-events-control-border-color-hover, var(--satakunta-events-control-border-color, var(--satakunta-events-form-color)));
 		}
 
 		&:hover {
-			background-color: #f5f5f5;
-			color: var(--satakunta-events-form-color-hover);
+			background-color: var(--satakunta-events-control-bg-hover, #f5f5f5);
+			color: var(--satakunta-events-control-color-hover, var(--satakunta-events-form-color-hover));
 		}
 
+		// Pressed: the hover colours when a theme sets them, as on the buttons
 		&:active {
-			background-color: #eee;
-			color: var(--satakunta-events-form-color-active);
+			background-color: var(--satakunta-events-control-bg-active, var(--satakunta-events-control-bg-hover, #eee));
+			color: var(--satakunta-events-control-color-hover, var(--satakunta-events-form-color-active));
 		}
 
+		// Selected. The frame keeps the selected colour in every state. A
+		// theme's own selected background stays put on hover as well; without
+		// one the background follows the form colours as before.
 		&--active {
-			background-color: var(--satakunta-events-form-color);
-			color: #fff;
+
+			&,
+			&:hover,
+			&:active {
+				border-color: var(--satakunta-events-control-selected-bg, var(--satakunta-events-form-color));
+				color: var(--satakunta-events-control-selected-color);
+			}
+
+			background-color: var(--satakunta-events-control-selected-bg, var(--satakunta-events-form-color));
 
 			&:hover {
-				background-color: var(--satakunta-events-form-color-hover);
-				color: #fff;
+				background-color: var(--satakunta-events-control-selected-bg, var(--satakunta-events-form-color-hover));
 			}
 
 			&:active {
-				background-color: var(--satakunta-events-form-color-active);
-				color: #fff;
+				background-color: var(--satakunta-events-control-selected-bg, var(--satakunta-events-form-color-active));
 			}
 		}
 	}

@@ -125,7 +125,9 @@ Asetuksia on kaksi. **KUNNAT**: kun kuntia on valittu, muiden kuntien tapahtumis
 
 ## Ulkoasun mukauttaminen
 
-Ulkoasu säädetään CSS-muuttujilla, jotka on määritelty tiedostossa `src/shared/variables.scss`. Oletusarvot:
+Ulkoasu säädetään CSS-muuttujilla. Teema asettaa ne omassa tyylitiedostossaan, esimerkiksi `body`-elementille. Arvon voi antaa myös vain yhdelle lohkon osalle.
+
+Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus on toinen muuttuja, se on muuttujaa lukevassa tyylisäännössä. Näin arvo seuraa teeman asettamaa muuttujaa riippumatta siitä, mille elementille teema sen antaa. Oletusarvot:
 
 ```css
 :root {
@@ -135,20 +137,84 @@ Ulkoasu säädetään CSS-muuttujilla, jotka on määritelty tiedostossa `src/sh
   --satakunta-events-form-color: #111;
   --satakunta-events-form-color-hover: #333;
   --satakunta-events-form-color-active: #000;
-  --satakunta-events-tag-background-color: #f7f8f9;
   --satakunta-events-meta-color: inherit;
 
-  /* Kortit */
+  /* Kortit ja listanäkymän rivit */
   --satakunta-events-card-bg: #fff;
-  --satakunta-events-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --satakunta-events-card-shadow: none;
   --satakunta-events-card-radius: 0;
   --satakunta-events-title-size: 1.125rem;
   --satakunta-events-title-weight: 600;
+  --satakunta-events-title-color: var(--satakunta-events-brand-color); /* listanäkymän rivissä inherit */
+  --satakunta-events-title-color-hover: var(--satakunta-events-brand-color-hover); /* listanäkymän rivissä var(--satakunta-events-title-color) */
+  --satakunta-events-title-underline-thickness: auto;
   --satakunta-events-meta-size: 0.875rem;
+  --satakunta-events-time-weight: inherit;
+
+  /* Tagit: kategoriat ja kohderyhmät */
+  --satakunta-events-tag-background-color: #f7f8f9;
+  --satakunta-events-tag-color: inherit;
+  --satakunta-events-tag-radius: 0.25rem;
+  --satakunta-events-tag-weight: inherit;
+  --satakunta-events-tag-size: 0.8rem;
+  --satakunta-events-tag-padding: 0.2rem 0.5rem;
 
   /* Listanäkymä */
   --satakunta-events-list-title-size: 1rem;
   --satakunta-events-list-font-size: 0.9rem;
+
+  /* Rajauskentät: valintalistat, tekstihaku ja aikaväli */
+  --satakunta-events-field-border-width: 2px;
+  --satakunta-events-field-border-color: var(--satakunta-events-form-color);
+  --satakunta-events-field-border-color-hover: var(--satakunta-events-field-border-color);
+  --satakunta-events-field-border-color-focus: var(--satakunta-events-brand-color);
+  --satakunta-events-field-focus-shadow: 0 0 0 2px var(--satakunta-events-brand-color);
+  --satakunta-events-field-radius: 0;
+  --satakunta-events-field-padding: 0.5rem;
+
+  /* Hae-painike */
+  --satakunta-events-button-bg: var(--satakunta-events-form-color);
+  --satakunta-events-button-bg-hover: var(--satakunta-events-form-color-hover);
+  --satakunta-events-button-color: #fff;
+
+  /* Tyhjennä hakuehdot -painike */
+  --satakunta-events-button-secondary-bg: #fff;
+  --satakunta-events-button-secondary-bg-hover: var(--satakunta-events-button-secondary-bg);
+  --satakunta-events-button-secondary-color: var(--satakunta-events-form-color);
+  --satakunta-events-button-secondary-color-hover: var(--satakunta-events-form-color-hover);
+  --satakunta-events-button-secondary-border-color: var(--satakunta-events-form-color);
+  --satakunta-events-button-secondary-border-color-hover: var(--satakunta-events-form-color-hover);
+
+  /* Molemmat painikkeet ja niiden alla oleva erotinviiva */
+  --satakunta-events-button-radius: 0;
+  --satakunta-events-button-padding: 0.5rem 1rem;
+  --satakunta-events-button-min-height: auto;
+  --satakunta-events-button-weight: 600;
+  --satakunta-events-divider-width: 2px;
+  --satakunta-events-divider-color: var(--satakunta-events-form-color);
+
+  /* Näkymän valinta ja sivutus: yhteiset */
+  --satakunta-events-control-border-width: 2px;
+  --satakunta-events-control-border-color: var(--satakunta-events-form-color);
+  --satakunta-events-control-bg: transparent; /* näkymän valinnassa #fff */
+  --satakunta-events-control-color: var(--satakunta-events-form-color);
+  --satakunta-events-control-border-color-hover: var(--satakunta-events-form-color-hover); /* näkymän valinnassa var(--satakunta-events-control-border-color) */
+  --satakunta-events-control-bg-hover: var(--satakunta-events-control-bg); /* näkymän valinnassa #f5f5f5 */
+  --satakunta-events-control-color-hover: var(--satakunta-events-form-color-hover);
+  --satakunta-events-control-bg-active: var(--satakunta-events-control-bg-hover); /* näkymän valinnassa #eee, jos hover-taustaa ei ole asetettu */
+  --satakunta-events-control-selected-bg: var(--satakunta-events-form-color);
+  --satakunta-events-control-selected-color: #fff;
+
+  /* Sivutus */
+  --satakunta-events-pagination-size: 36px;
+  --satakunta-events-pagination-radius: 0;
+  --satakunta-events-pagination-font-size: 0.875rem;
+  --satakunta-events-pagination-weight: 600;
+
+  /* Näkymän valinta */
+  --satakunta-events-layout-toggle-size: 46px;
+  --satakunta-events-layout-toggle-radius: 0;
+  --satakunta-events-layout-toggle-gap: 0px;
 
   /* Latausrunko */
   --satakunta-events-skeleton-color: #f7f8f9;
@@ -164,6 +230,14 @@ Ulkoasu säädetään CSS-muuttujilla, jotka on määritelty tiedostossa `src/sh
   --satakunta-events-popover-font-size: 0.9rem;
 }
 ```
+
+Muutama muuttuja toimii yhdessä toisten kanssa:
+
+- **Tilat.** `-hover` on osoittimen alla oleva tila ja `-active` painettu tila. Valittu sivu ja valittu näkymä saavat värinsä `control-selected`-muuttujista, ja niiden reunus on taustan värinen. Hae-painikkeen reunus on aina taustan värinen. Hover-muuttujien oletus ei seuraa perusväriä: jos vaihdat painikkeen tai sivutuksen värin, aseta myös sen hover-väri.
+- **Painettu tila.** Painikkeissa, näkymän valinnassa ja sivutuksessa painetun tilan tekstin ja reunuksen väri tulee hover-muuttujasta, kun teema on asettanut sen. Muuten väri on `--satakunta-events-form-color-active`. Hae-painikkeen painettu tausta toimii samoin.
+- **Näkymän valinta ja sivutus** jakavat `control`-muuttujat. Jos ne tarvitsevat eri arvon, anna muuttuja vain toiselle: `.events-pagination { --satakunta-events-control-color: #000; }` tai `.satakunta-events-calendar__layout-toggle { ... }`.
+- **Näkymän valinnan väli.** Arvolla `0px` painikkeet ovat kiinni toisissaan ja jakavat reunuksen. Suuremmalla arvolla kummallakin on oma kehyksensä ja pyöristyksensä. Arvossa pitää olla yksikkö, samoin muuttujassa `control-border-width`.
+- **Rajauskentän kohdistus.** Kohdistettu kenttä saa reunukseen värin `field-border-color-focus` ja ympärilleen kehän `field-focus-shadow`. Jos vaihdat kehän, pidä se selvästi erottuvana: näppäimistön käyttäjä näkee siitä, missä kohdistus on.
 
 ## Kehitys
 
