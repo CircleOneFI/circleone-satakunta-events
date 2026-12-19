@@ -67,6 +67,10 @@
 	--satakunta-events-skeleton-color-alt: #eef0f2;
 	--satakunta-events-skeleton-duration: 2.5s;
 
+	/* Keyboard focus ring. Its colour follows the brand colour by default. */
+	--satakunta-events-focus-width: 2px;
+	--satakunta-events-focus-offset: 2px;
+
 	/* Popover */
 	--satakunta-events-popover-bg: #fff;
 
@@ -77,6 +81,16 @@
 	--satakunta-events-popover-backdrop-bg: rgba(0, 0, 0, 0.5);
 	--satakunta-events-popover-backdrop-blur: blur(4px);
 	--satakunta-events-popover-font-size: 0.9rem;
+
+	/* Event page and the details list (also in the popover) */
+	--satakunta-events-info-label-width: 6rem;
+	--satakunta-events-info-label-weight: 500;
+	--satakunta-events-info-row-gap: 0.5rem;
+	--satakunta-events-info-column-gap: 0.75rem;
+	--satakunta-events-single-image-radius: 8px;
+	--satakunta-events-description-line-height: 1.6;
+	--satakunta-events-description-max-width: none;
+	--satakunta-events-back-link-weight: 600;
 
 	/* List */
 	--satakunta-events-list-title-size: 1rem;

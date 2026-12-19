@@ -2,6 +2,8 @@
  * EventPopover Component Styles
  */
 
+@use "../../shared/focus-ring";
+
 .event-popover {
 	position: fixed;
 	inset: 0;
@@ -47,8 +49,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--satakunta-events-brand-color);
-		outline-offset: 2px;
+		@include focus-ring.ring;
 	}
 }
 

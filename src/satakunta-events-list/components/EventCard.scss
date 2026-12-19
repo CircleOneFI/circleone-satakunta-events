@@ -2,6 +2,8 @@
  * EventCard Component Styles
  */
 
+@use "../../shared/focus-ring";
+
 .event-card {
 	position: relative;
 	display: flex;
@@ -14,8 +16,7 @@
 
 	// The title link is the interactive element; show its focus ring on the card
 	&:has(.event-card__link:focus-visible) {
-		outline: 2px solid var(--satakunta-events-brand-color);
-		outline-offset: 2px;
+		@include focus-ring.ring;
 	}
 }
 

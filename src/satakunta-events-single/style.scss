@@ -3,6 +3,7 @@
  */
 
 @use "../shared/variables";
+@use "../shared/focus-ring";
 @use "../shared/components/BlurImage";
 @use "../shared/components/EventDetails";
 @use "../shared/components/EventInfo";
@@ -69,7 +70,7 @@
 	}
 
 	.event-details__hero-image-wrapper {
-		border-radius: 8px;
+		border-radius: var(--satakunta-events-single-image-radius);
 	}
 
 	.event-details__info-grid {
@@ -87,12 +88,18 @@
 	align-items: center;
 	gap: 0.25rem;
 	margin-bottom: 1rem;
-	font-weight: 600;
+	font-size: var(--satakunta-events-back-link-size, inherit);
+	font-weight: var(--satakunta-events-back-link-weight);
 	text-decoration: none;
-	color: var(--satakunta-events-brand-color);
+	color: var(--satakunta-events-back-link-color, var(--satakunta-events-brand-color));
 
 	&:hover {
 		text-decoration: underline;
+	}
+
+	&:focus-visible {
+
+		@include focus-ring.ring;
 	}
 
 	svg {

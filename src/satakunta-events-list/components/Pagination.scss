@@ -2,6 +2,8 @@
  * Pagination Component Styles
  */
 
+@use "../../shared/focus-ring";
+
 .events-pagination {
 	display: flex;
 	align-items: center;
@@ -34,8 +36,7 @@
 		transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 
 		&:focus-visible {
-			outline: 2px solid var(--satakunta-events-brand-color);
-			outline-offset: 2px;
+			@include focus-ring.ring;
 		}
 
 		&:hover:not(:disabled) {

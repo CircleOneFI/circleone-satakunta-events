@@ -222,6 +222,11 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   --satakunta-events-skeleton-color-alt: #eef0f2;
   --satakunta-events-skeleton-duration: 2.5s;
 
+  /* Kohdistuskehä näppäimistöllä */
+  --satakunta-events-focus-color: var(--satakunta-events-brand-color);
+  --satakunta-events-focus-width: 2px;
+  --satakunta-events-focus-offset: 2px;
+
   /* Ponnahdusnäkymä */
   --satakunta-events-popover-bg: #fff;
   --satakunta-events-popover-color: canvastext; /* selaimen oletus ponnahdusnäkymälle */
@@ -230,6 +235,22 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   --satakunta-events-popover-backdrop-bg: rgba(0, 0, 0, 0.5);
   --satakunta-events-popover-backdrop-blur: blur(4px);
   --satakunta-events-popover-font-size: 0.9rem;
+
+  /* Tapahtumasivu ja tietoluettelo (luettelo on myös ponnahdusnäkymässä) */
+  --satakunta-events-info-title-size: 1.2rem; /* ponnahdusnäkymässä 1rem */
+  --satakunta-events-info-label-color: inherit;
+  --satakunta-events-info-label-weight: 500;
+  --satakunta-events-info-label-width: 6rem;
+  --satakunta-events-info-value-color: inherit;
+  --satakunta-events-info-row-gap: 0.5rem;
+  --satakunta-events-info-column-gap: 0.75rem;
+  --satakunta-events-single-image-radius: 8px;
+  --satakunta-events-description-color: inherit; /* tapahtumasivun kuvaus */
+  --satakunta-events-description-line-height: 1.6;
+  --satakunta-events-description-max-width: none;
+  --satakunta-events-back-link-color: var(--satakunta-events-brand-color);
+  --satakunta-events-back-link-weight: 600;
+  --satakunta-events-back-link-size: inherit;
 }
 ```
 
@@ -239,7 +260,8 @@ Muutama muuttuja toimii yhdessä toisten kanssa:
 - **Painettu tila.** Painikkeissa, näkymän valinnassa ja sivutuksessa painetun tilan tekstin ja reunuksen väri tulee hover-muuttujasta, kun teema on asettanut sen. Muuten väri on `--satakunta-events-form-color-active`. Hae-painikkeen painettu tausta toimii samoin.
 - **Näkymän valinta ja sivutus** jakavat `control`-muuttujat. Jos ne tarvitsevat eri arvon, anna muuttuja vain toiselle: `.events-pagination { --satakunta-events-control-color: #000; }` tai `.satakunta-events-calendar__layout-toggle { ... }`.
 - **Näkymän valinnan väli.** Arvolla `0px` painikkeet ovat kiinni toisissaan ja jakavat reunuksen. Suuremmalla arvolla kummallakin on oma kehyksensä ja pyöristyksensä. Arvossa pitää olla yksikkö, samoin muuttujassa `control-border-width`.
-- **Kohdistus näppäimistöllä.** Painikkeet, Tapahtumat ja Harrastukset -valinta, näkymän valinta, sivutus, kortit ja rivit saavat näppäimistöllä kohdistettuina kehän, jonka väri on `brand-color`.
+- **Kohdistus näppäimistöllä.** Painikkeet, Tapahtumat ja Harrastukset -valinta, näkymän valinta, sivutus, kortit, rivit, ponnahdusnäkymän sulkupainike ja Takaisin tapahtumiin -linkki saavat näppäimistöllä kohdistettuina saman kehän. Sen väri, leveys ja etäisyys tulevat `focus`-muuttujista. Pidä kehä selvästi taustasta erottuvana: kontrastin pitää olla vähintään 3:1.
+- **Tietoluettelo** on sama tapahtumasivulla ja ponnahdusnäkymässä, joten `info`-muuttujat vaikuttavat kumpaankin. Jos haluat arvon vain tapahtumasivulle, anna se valitsimella `.wp-block-satakunta-events-single { ... }`.
 - **Tapahtumat ja Harrastukset -valinta** saa värinsä `form-color`-muuttujista. Valitsemattoman painikkeen tausta on `control-bg` ja valitun teksti `control-selected-color`. Omat arvot voi antaa valitsimella `.satakunta-events-calendar__type-toggle { ... }`.
 - **Tumma pohja.** Lisäosan oletusvärit on tehty vaalealle pohjalle. Tummalla sivustolla aseta ainakin pinnat ja niiden tekstit pareina: `card-bg`, `popover-bg` ja `popover-color`, `field-bg`, `button-secondary-bg`, `control-bg` sekä `form-color`- ja `brand-color`-muuttujat. Jos `form-color` on vaalea, aseta myös `button-color` ja `control-selected-color` tummiksi. Kalenterin päivävalitsin pysyy vaaleana.
 - **Rajauskentän kohdistus.** Kohdistettu kenttä saa reunukseen värin `field-border-color-focus` ja ympärilleen kehän `field-focus-shadow`. Jos vaihdat kehän, pidä se selvästi erottuvana: näppäimistön käyttäjä näkee siitä, missä kohdistus on.

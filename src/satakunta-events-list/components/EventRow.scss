@@ -2,6 +2,8 @@
  * EventRow Component Styles (List Mode)
  */
 
+@use "../../shared/focus-ring";
+
 .event-row {
 	position: relative;
 	display: flex;
@@ -11,8 +13,7 @@
 
 	// The title link is the interactive element; show its focus ring on the row
 	&:has(.event-row__link:focus-visible) {
-		outline: 2px solid var(--satakunta-events-brand-color);
-		outline-offset: 2px;
+		@include focus-ring.ring;
 	}
 }
 

@@ -5,6 +5,7 @@
 // Import List block styles for EventCard/EventRow components
 // (includes shared variables)
 @use "../satakunta-events-list/style";
+@use "../shared/focus-ring";
 
 // Import react-datepicker styles
 @import "react-datepicker/dist/react-datepicker.css";
@@ -88,8 +89,7 @@
 	// Keyboard focus: the same ring as on the cards. Every button of the
 	// calendar has it, so the focus looks the same wherever it is.
 	&:focus-visible {
-		outline: 2px solid var(--satakunta-events-brand-color);
-		outline-offset: 2px;
+		@include focus-ring.ring;
 	}
 
 	&:focus {
@@ -246,8 +246,7 @@
 		color: var(--satakunta-events-button-secondary-color, var(--satakunta-events-form-color));
 
 		&:focus-visible {
-			outline: 2px solid var(--satakunta-events-brand-color);
-			outline-offset: 2px;
+			@include focus-ring.ring;
 		}
 
 		// The pressed state takes the hover variables when a theme sets them,
@@ -349,8 +348,7 @@
 		// Above the selected button too, so it does not cover the ring
 		&:focus-visible {
 			z-index: 2;
-			outline: 2px solid var(--satakunta-events-brand-color);
-			outline-offset: 2px;
+			@include focus-ring.ring;
 		}
 
 		&:hover,

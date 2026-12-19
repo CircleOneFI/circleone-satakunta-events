@@ -10,9 +10,11 @@
 	}
 }
 
+// On the event page the title is an h2 and in the popover an h3, under the
+// event's name. The size is set here, so the level does not change the look.
 .event-info__title {
 	margin: 0 0 0.5rem 0;
-	font-size: 1rem;
+	font-size: var(--satakunta-events-info-title-size, 1rem);
 	font-weight: 600;
 }
 
@@ -23,18 +25,22 @@
 
 .event-info__row {
 	display: flex;
-	gap: 0.75rem;
-	padding: 0.25rem 0;
+	gap: var(--satakunta-events-info-column-gap);
+
+	// Half the gap above and below each row
+	padding: calc(var(--satakunta-events-info-row-gap) / 2) 0;
 	align-items: center;
 
 	dt {
-		flex: 0 0 6rem;
-		font-weight: 500;
+		flex: 0 0 var(--satakunta-events-info-label-width);
+		font-weight: var(--satakunta-events-info-label-weight);
+		color: var(--satakunta-events-info-label-color, inherit);
 	}
 
 	dd {
 		flex: 1;
 		margin: 0;
+		color: var(--satakunta-events-info-value-color, inherit);
 	}
 }
 

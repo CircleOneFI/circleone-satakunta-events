@@ -1,0 +1,11 @@
+/**
+ * The keyboard focus ring. Every button and link of the blocks uses this one,
+ * so the focus looks the same wherever it is and a theme sets it in one place.
+ * Include it in a :focus-visible rule: the ring is for the keyboard, not for
+ * a click.
+ */
+
+@mixin ring {
+	outline: var(--satakunta-events-focus-width) solid var(--satakunta-events-focus-color, var(--satakunta-events-brand-color));
+	outline-offset: var(--satakunta-events-focus-offset);
+}

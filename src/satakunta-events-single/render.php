@@ -98,7 +98,7 @@ $icon_back     = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
 					<img
 						src="<?php echo esc_url($image_url); ?>"
 						<?php echo isset($thumbnails->srcset) ? 'srcset="' . esc_attr($thumbnails->srcset) . '"' : ''; ?>
-						sizes="(max-width: 640px) 320px, (max-width: 960px) 640px, 960px"
+						sizes="(max-width: 860px) 100vw, 860px"
 						alt="<?php echo esc_attr($event->name ?? ''); ?>"
 						class="blur-image__img event-details__hero-image"
 						loading="lazy"
@@ -151,7 +151,8 @@ $icon_back     = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
 			<?php endif; ?>
 
 			<div class="event-info event-details__info">
-				<h3 class="event-info__title"><?php echo esc_html(satakunta_events_ui_text('eventDetails', $language)); ?></h3>
+				<?php // An h2: on this page the title comes straight after the h1. In the popover it is an h3 under the event's h2. ?>
+				<h2 class="event-info__title"><?php echo esc_html(satakunta_events_ui_text('eventDetails', $language)); ?></h2>
 				<dl class="event-info__list">
 					<?php if (!empty($event->startTime)) : ?>
 						<div class="event-info__row">

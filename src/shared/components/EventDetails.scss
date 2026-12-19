@@ -110,15 +110,17 @@
 /* Description Section */
 .event-details__description {
 	width: 100%;
+	max-width: var(--satakunta-events-description-max-width);
 	margin-bottom: 1rem;
-	line-height: 1.6;
+	line-height: var(--satakunta-events-description-line-height);
 	font-size: 1rem;
+	color: var(--satakunta-events-description-color, inherit);
 	white-space: pre-line;
 }
 
 /* EventInfo local adjustments */
 .event-details .event-info__title {
-	font-size: 1.2rem;
+	font-size: var(--satakunta-events-info-title-size, 1.2rem);
 }
 
 .event-details .event-info__list {
