@@ -142,8 +142,9 @@ const EventRow = ( {
 						itemScope
 						itemType="https://schema.org/Place"
 					>
+						{ /* location.name is display-ready: the API composes
+						     the venue name and address, town included */ }
 						<span itemProp="name">{ location.name }</span>
-						{ location.city && `, ${ location.city }` }
 					</div>
 				) }
 
