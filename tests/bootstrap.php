@@ -1,7 +1,7 @@
 <?php
 /**
- * Stand-ins for the WordPress functions the updater calls, so its tests run
- * with plain PHP. Each test sets what WordPress "knows" through WP_Stub.
+ * Stand-ins for the WordPress functions the updater and the plugin file call,
+ * so the tests run with plain PHP. Each test sets what WordPress "knows" through WP_Stub.
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
@@ -56,6 +56,19 @@ function wpautop( string $text ): string {
 
 function plugin_basename( string $file ): string {
 	return basename( dirname( $file ) ) . '/' . basename( $file );
+}
+
+/**
+ * Reads header fields from the top of a file, as WordPress does.
+ */
+function get_file_data( string $file, array $headers ): array {
+	$top  = (string) file_get_contents( $file, false, null, 0, 8192 );
+	$data = array();
+	foreach ( $headers as $key => $header ) {
+		$found        = preg_match( '/^[ \t\/*#@]*' . preg_quote( $header, '/' ) . ':(.*)$/mi', $top, $match );
+		$data[ $key ] = $found ? trim( $match[1] ) : '';
+	}
+	return $data;
 }
 
 function get_plugin_data( string $file, bool $markup = true, bool $translate = true ): array {

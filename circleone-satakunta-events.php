@@ -90,6 +90,31 @@ function satakunta_events_register_block_category($categories)
 	);
 }
 add_filter('block_categories_all', 'satakunta_events_register_block_category');
+
+/**
+ * Give the blocks the plugin's version. WordPress puts a block's version in
+ * the address of its stylesheets, and the version in block.json stays the
+ * same from release to release: without this a browser keeps the styles of
+ * the old release after an update.
+ *
+ * @param array $metadata Block metadata from block.json.
+ * @return array Metadata, with the plugin version on this plugin's blocks.
+ */
+function satakunta_events_block_version($metadata)
+{
+	static $version = null;
+
+	if (! str_starts_with($metadata['name'] ?? '', 'satakunta-events/')) {
+		return $metadata;
+	}
+	// The plugin header is the one place the version is written in PHP.
+	$version ??= get_file_data(__FILE__, array('Version' => 'Version'))['Version'];
+	if ('' !== $version) {
+		$metadata['version'] = $version;
+	}
+	return $metadata;
+}
+add_filter('block_type_metadata', 'satakunta_events_block_version');
 /**
  * Registers the block using a `blocks-manifest.php` file, which improves the performance of block type registration.
  * Behind the scenes, it also registers all assets so they can be enqueued
