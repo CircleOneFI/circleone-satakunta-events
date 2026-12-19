@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,10 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.1.1 =
+* Fixed: after an update a browser could keep showing the old styles of the Events Calendar block, because the address of its stylesheet did not change between releases. The address now carries the plugin version, so the new styles load right after the update.
+
 
 = 3.1.0 =
 * New CSS variables for themes: the colour of the card title and its hover colour, the weight of the event time, the shape and text of the tags, the filter fields, the search and clear buttons, the divider under them, the layout toggle and the pagination. The README lists every variable with its default.
