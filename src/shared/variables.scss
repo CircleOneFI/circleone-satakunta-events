@@ -37,6 +37,7 @@
 	/* Filter fields */
 	--satakunta-events-field-border-width: 2px;
 	--satakunta-events-field-radius: 0;
+	--satakunta-events-field-bg: #fff;
 	--satakunta-events-field-padding: 0.5rem;
 
 	/* Search and clear buttons, and the line under them */
@@ -68,6 +69,9 @@
 
 	/* Popover */
 	--satakunta-events-popover-bg: #fff;
+
+	// What a browser gives a popover: its text does not take the page's colour.
+	--satakunta-events-popover-color: canvastext;
 	--satakunta-events-popover-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
 	--satakunta-events-popover-max-width: 600px;
 	--satakunta-events-popover-backdrop-bg: rgba(0, 0, 0, 0.5);

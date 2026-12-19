@@ -78,6 +78,13 @@
 	display: block;
 	margin-bottom: 0.5rem;
 	font-weight: var(--satakunta-events-time-weight, inherit);
+	color: var(--satakunta-events-meta-color);
+}
+
+// The row keeps its own text size (list-font-size); only the colour is shared
+// with the card's time and place.
+.event-row__location {
+	color: var(--satakunta-events-meta-color);
 }
 
 .event-row__description {

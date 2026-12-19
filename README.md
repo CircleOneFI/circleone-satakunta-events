@@ -140,7 +140,7 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   --satakunta-events-meta-color: inherit;
 
   /* Kortit ja listanäkymän rivit */
-  --satakunta-events-card-bg: #fff;
+  --satakunta-events-card-bg: #fff; /* kortti, listanäkymän rivi ja tyhjän tuloksen laatikko */
   --satakunta-events-card-shadow: none;
   --satakunta-events-card-radius: 0;
   --satakunta-events-title-size: 1.125rem;
@@ -171,6 +171,7 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   --satakunta-events-field-focus-shadow: 0 0 0 2px var(--satakunta-events-brand-color);
   --satakunta-events-field-radius: 0;
   --satakunta-events-field-padding: 0.5rem;
+  --satakunta-events-field-bg: #fff;
 
   /* Hae-painike */
   --satakunta-events-button-bg: var(--satakunta-events-form-color);
@@ -196,7 +197,7 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   /* Näkymän valinta ja sivutus: yhteiset */
   --satakunta-events-control-border-width: 2px;
   --satakunta-events-control-border-color: var(--satakunta-events-form-color);
-  --satakunta-events-control-bg: transparent; /* näkymän valinnassa #fff */
+  --satakunta-events-control-bg: transparent; /* näkymän valinnassa ja Tapahtumat ja Harrastukset -valinnassa #fff */
   --satakunta-events-control-color: var(--satakunta-events-form-color);
   --satakunta-events-control-border-color-hover: var(--satakunta-events-form-color-hover); /* näkymän valinnassa var(--satakunta-events-control-border-color) */
   --satakunta-events-control-bg-hover: var(--satakunta-events-control-bg); /* näkymän valinnassa #f5f5f5 */
@@ -223,6 +224,7 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
 
   /* Ponnahdusnäkymä */
   --satakunta-events-popover-bg: #fff;
+  --satakunta-events-popover-color: canvastext; /* selaimen oletus ponnahdusnäkymälle */
   --satakunta-events-popover-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
   --satakunta-events-popover-max-width: 600px;
   --satakunta-events-popover-backdrop-bg: rgba(0, 0, 0, 0.5);
@@ -237,6 +239,9 @@ Muutama muuttuja toimii yhdessä toisten kanssa:
 - **Painettu tila.** Painikkeissa, näkymän valinnassa ja sivutuksessa painetun tilan tekstin ja reunuksen väri tulee hover-muuttujasta, kun teema on asettanut sen. Muuten väri on `--satakunta-events-form-color-active`. Hae-painikkeen painettu tausta toimii samoin.
 - **Näkymän valinta ja sivutus** jakavat `control`-muuttujat. Jos ne tarvitsevat eri arvon, anna muuttuja vain toiselle: `.events-pagination { --satakunta-events-control-color: #000; }` tai `.satakunta-events-calendar__layout-toggle { ... }`.
 - **Näkymän valinnan väli.** Arvolla `0px` painikkeet ovat kiinni toisissaan ja jakavat reunuksen. Suuremmalla arvolla kummallakin on oma kehyksensä ja pyöristyksensä. Arvossa pitää olla yksikkö, samoin muuttujassa `control-border-width`.
+- **Kohdistus näppäimistöllä.** Painikkeet, Tapahtumat ja Harrastukset -valinta, näkymän valinta, sivutus, kortit ja rivit saavat näppäimistöllä kohdistettuina kehän, jonka väri on `brand-color`.
+- **Tapahtumat ja Harrastukset -valinta** saa värinsä `form-color`-muuttujista. Valitsemattoman painikkeen tausta on `control-bg` ja valitun teksti `control-selected-color`. Omat arvot voi antaa valitsimella `.satakunta-events-calendar__type-toggle { ... }`.
+- **Tumma pohja.** Lisäosan oletusvärit on tehty vaalealle pohjalle. Tummalla sivustolla aseta ainakin pinnat ja niiden tekstit pareina: `card-bg`, `popover-bg` ja `popover-color`, `field-bg`, `button-secondary-bg`, `control-bg` sekä `form-color`- ja `brand-color`-muuttujat. Jos `form-color` on vaalea, aseta myös `button-color` ja `control-selected-color` tummiksi. Kalenterin päivävalitsin pysyy vaaleana.
 - **Rajauskentän kohdistus.** Kohdistettu kenttä saa reunukseen värin `field-border-color-focus` ja ympärilleen kehän `field-focus-shadow`. Jos vaihdat kehän, pidä se selvästi erottuvana: näppäimistön käyttäjä näkee siitä, missä kohdistus on.
 
 ## Kehitys

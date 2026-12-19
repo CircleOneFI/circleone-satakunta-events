@@ -13,7 +13,7 @@
 	gap: 1rem;
 
 	.event-row {
-		background-color: #fff;
+		background-color: var(--satakunta-events-card-bg);
 		border-radius: var(--satakunta-events-card-radius);
 
 		// Keeps the image inside the rounded corners, as the card does
@@ -72,23 +72,28 @@
 	font-weight: 600;
 	border: 2px solid var(--satakunta-events-form-color);
 	border-radius: 999px;
-	background-color: #fff;
+	background-color: var(--satakunta-events-control-bg, #fff);
 	color: var(--satakunta-events-form-color);
 	cursor: pointer;
-	transition: all 0.2s ease;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 	white-space: nowrap;
 
 	&:hover {
 		// Explicit background wins over theme button:hover styles
-		background-color: #fff;
+		background-color: var(--satakunta-events-control-bg, #fff);
 		border-color: var(--satakunta-events-form-color-hover);
 		color: var(--satakunta-events-form-color-hover);
 	}
 
+	// Keyboard focus: the same ring as on the cards. Every button of the
+	// calendar has it, so the focus looks the same wherever it is.
+	&:focus-visible {
+		outline: 2px solid var(--satakunta-events-brand-color);
+		outline-offset: 2px;
+	}
+
 	&:focus {
-		// Same brand focus treatment as the filter inputs
-		outline: none;
-		background-color: #fff;
+		background-color: var(--satakunta-events-control-bg, #fff);
 		border-color: var(--satakunta-events-brand-color);
 		box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
 		color: var(--satakunta-events-form-color);
@@ -97,19 +102,19 @@
 	&--active {
 		background-color: var(--satakunta-events-form-color-active);
 		border-color: var(--satakunta-events-form-color-active);
-		color: #fff;
+		color: var(--satakunta-events-control-selected-color);
 
 		&:hover {
 			background-color: var(--satakunta-events-form-color-hover);
 			border-color: var(--satakunta-events-form-color-hover);
-			color: #fff;
+			color: var(--satakunta-events-control-selected-color);
 		}
 
 		&:focus {
 			background-color: var(--satakunta-events-form-color-active);
 			border-color: var(--satakunta-events-brand-color);
 			box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
-			color: #fff;
+			color: var(--satakunta-events-control-selected-color);
 		}
 	}
 }
@@ -149,7 +154,7 @@
 	input[type="text"],
 	.satakunta-events-calendar__datepicker {
 		appearance: none;
-		background-color: #fff;
+		background-color: var(--satakunta-events-field-bg);
 		border:
 			var(--satakunta-events-field-border-width) solid
 			var(--satakunta-events-field-border-color, var(--satakunta-events-form-color));
@@ -235,10 +240,15 @@
 			var(--satakunta-events-button-secondary-border-color, var(--satakunta-events-form-color));
 		border-radius: var(--satakunta-events-button-radius);
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 		white-space: nowrap;
 		background-color: var(--satakunta-events-button-secondary-bg);
 		color: var(--satakunta-events-button-secondary-color, var(--satakunta-events-form-color));
+
+		&:focus-visible {
+			outline: 2px solid var(--satakunta-events-brand-color);
+			outline-offset: 2px;
+		}
 
 		// The pressed state takes the hover variables when a theme sets them,
 		// so a themed button stays readable; otherwise it is form-color-active.
@@ -316,7 +326,7 @@
 		border-radius: var(--_radius);
 		color: var(--satakunta-events-control-color, var(--satakunta-events-form-color));
 		cursor: pointer;
-		transition: all 0.2s ease;
+		transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 
 		&:not(:first-child) {
 			margin-left: calc(var(--_gap) - max(0px, var(--_border-width) - var(--_gap) * 9999));
@@ -334,6 +344,13 @@
 		&:focus-visible,
 		&--active {
 			z-index: 1;
+		}
+
+		// Above the selected button too, so it does not cover the ring
+		&:focus-visible {
+			z-index: 2;
+			outline: 2px solid var(--satakunta-events-brand-color);
+			outline-offset: 2px;
 		}
 
 		&:hover,

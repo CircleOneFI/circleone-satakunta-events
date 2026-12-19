@@ -110,7 +110,7 @@
 .satakunta-events-list__empty {
 	padding: 3rem;
 	text-align: center;
-	background: #fff;
+	background: var(--satakunta-events-card-bg);
 	border-radius: var(--satakunta-events-card-radius);
 
 	p {
