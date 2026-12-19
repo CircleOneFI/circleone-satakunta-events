@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,14 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.1.0 =
+* New CSS variables for themes: the colour of the card title and its hover colour, the weight of the event time, the shape and text of the tags, the filter fields, the search and clear buttons, the divider under them, the layout toggle and the pagination. The README lists every variable with its default.
+* The card shadow variable `--satakunta-events-card-shadow` works now, on cards and on list rows. It was documented, but no style read it. Its default is `none`: a site that has set the variable gets the shadow.
+* The buttons of the layout toggle can be set apart with `--satakunta-events-layout-toggle-gap`, each with its own frame.
+* The focused filter field has a clearer focus ring, and it also shows in forced colors mode.
+* Without the new variables the blocks look as before, with two small differences: the layout toggle is 2 pixels wider, and the filter fields have square corners unless `--satakunta-events-field-radius` is set, also in a theme that rounds its form fields.
+
 
 = 3.0.0 =
 * Renamed to CircleOne Satakunta Events -tapahtumat. The plugin folder and main file are now circleone-satakunta-events, so a site that has Satakunta Events Blocks installs this version as a new plugin: deactivate the old plugin, install and activate this one, then delete the old one. Blocks and their settings stay as they are.
