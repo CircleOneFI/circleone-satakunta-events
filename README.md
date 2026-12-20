@@ -67,6 +67,7 @@ Lisäosa tekee tapahtumasivulla nämä:
 
 - asettaa sivun otsikoksi tapahtuman nimen (WordPressin `document_title_parts` sekä The SEO Frameworkin ja Yoast SEO:n suodattimet)
 - lisää Open Graph -tiedot jakamista varten
+- täydentää WordPressin Murupolku-lohkon (`core/breadcrumbs`) polun: viimeinen kohta on tapahtuman nimi ja sen edellä on saman kielen tapahtumalista linkkinä
 - ohjaa tapahtumasivun ilman tunnistetta saman kielen tapahtumalistaan
 
 ### Sivut kielittäin
@@ -238,6 +239,7 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
 
   /* Tapahtumasivu ja tietoluettelo (luettelo on myös ponnahdusnäkymässä) */
   --satakunta-events-info-title-size: 1.2rem; /* ponnahdusnäkymässä 1rem */
+  --satakunta-events-info-title-weight: 600;
   --satakunta-events-info-label-color: inherit;
   --satakunta-events-info-label-weight: 500;
   --satakunta-events-info-label-width: 6rem;

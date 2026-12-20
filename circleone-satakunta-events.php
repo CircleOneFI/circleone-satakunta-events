@@ -611,6 +611,85 @@ function satakunta_events_filter_title($title)
 }
 add_filter('document_title_parts', 'satakunta_events_filter_title');
 
+/**
+ * Complete a breadcrumb trail for an event: the name of the event replaces
+ * the event page as the current item, and the events list comes before it.
+ *
+ * @param array[]    $items       Items of the trail: 'label', optional 'url' and 'allow_html'.
+ * @param string     $event_title Name of the event.
+ * @param array|null $list_item   Item of the events list page, null when there is none.
+ * @return array[] Completed trail.
+ */
+function satakunta_events_breadcrumb_trail($items, $event_title, $list_item)
+{
+	$items = array_values($items);
+	$last  = array_key_last($items);
+
+	// The current item has no link. The block leaves it out when it is set
+	// to hide the current page: then only the events list is added.
+	$has_current = null !== $last && empty($items[$last]['url']);
+
+	// Something else, such as the theme, has completed the trail already
+	if ($has_current && $items[$last]['label'] === $event_title) {
+		return $items;
+	}
+
+	if ($has_current) {
+		// Plain text: the block escapes a label that does not allow HTML
+		$items[$last] = array('label' => $event_title);
+	}
+
+	if (!$list_item) {
+		return $items;
+	}
+
+	// The event page may be a child of the list page: then it is in the trail
+	$list_url = untrailingslashit($list_item['url']);
+	foreach ($items as $item) {
+		if (!empty($item['url']) && untrailingslashit($item['url']) === $list_url) {
+			return $items;
+		}
+	}
+
+	array_splice($items, $has_current ? $last : count($items), 0, array($list_item));
+
+	return $items;
+}
+
+/**
+ * The breadcrumbs block (core/breadcrumbs) knows only the WordPress page, so
+ * on the event page its trail would end with the page. Give it the event
+ * from the same source as the page title.
+ *
+ * @param array[] $items Items of the trail.
+ * @return array[] Trail, completed on the event page.
+ */
+function satakunta_events_breadcrumb_items($items)
+{
+	if (!is_array($items) || !is_page() || !in_array((int) get_queried_object_id(), satakunta_events_event_page_ids(), true)) {
+		return $items;
+	}
+
+	// Null when the address names no event or the event is not found
+	$meta = satakunta_events_current_event_meta();
+	if (!$meta || '' === (string) $meta['title']) {
+		return $items;
+	}
+
+	$list_item = null;
+	$list_id   = url_to_postid(home_url(satakunta_events_page_url('list', satakunta_events_frontend_language())));
+	if ($list_id) {
+		$list_item = array(
+			'label'      => get_the_title($list_id),
+			'url'        => get_permalink($list_id),
+			'allow_html' => true,
+		);
+	}
+
+	return satakunta_events_breadcrumb_trail($items, $meta['title'], $list_item);
+}
+add_filter('block_core_breadcrumbs_items', 'satakunta_events_breadcrumb_items');
+
 /*
  * The SEO Framework: feed the event into its generation filters so its own
  * title/description/og/twitter output (with the admin-configured format)

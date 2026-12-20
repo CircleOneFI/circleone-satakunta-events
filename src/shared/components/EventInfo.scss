@@ -15,7 +15,7 @@
 .event-info__title {
 	margin: 0 0 0.5rem 0;
 	font-size: var(--satakunta-events-info-title-size, 1rem);
-	font-weight: 600;
+	font-weight: var(--satakunta-events-info-title-weight);
 }
 
 .event-info__list {

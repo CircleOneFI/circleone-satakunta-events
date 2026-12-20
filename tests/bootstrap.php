@@ -54,6 +54,10 @@ function wpautop( string $text ): string {
 	return '<p>' . $text . '</p>';
 }
 
+function untrailingslashit( string $value ): string {
+	return rtrim( $value, '/\\' );
+}
+
 function plugin_basename( string $file ): string {
 	return basename( dirname( $file ) ) . '/' . basename( $file );
 }
