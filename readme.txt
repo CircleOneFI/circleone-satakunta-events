@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.3.0
+Stable tag: 3.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,12 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.4.0 =
+* The Tapahtumat and Harrastukset toggle has its own variables. The selected button takes its background, text and hover background from `--satakunta-events-type-selected-bg`, `-type-selected-color` and `-type-selected-bg-hover`, so a theme can set them as a pair without touching the pagination or the layout toggle. The unselected button can fill on hover with `-type-bg-hover` and `-type-color-hover`.
+* New variables for the weight, font size, minimum height and padding of the toggle buttons: `--satakunta-events-type-weight`, `-type-font-size`, `-type-min-height` and `-type-padding`.
+* Without the new variables the toggle looks as before.
+
 
 = 3.3.0 =
 * Event page: the trail of the WordPress Breadcrumbs block ends in the name of the event instead of the name of the page, and the event list of the same language is linked before it. This works for hobbies and for every language version. A theme that already completes the trail itself does not get the items twice.
