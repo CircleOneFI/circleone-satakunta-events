@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.2.0
+Stable tag: 3.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,11 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.3.0 =
+* Event page: the trail of the WordPress Breadcrumbs block ends in the name of the event instead of the name of the page, and the event list of the same language is linked before it. This works for hobbies and for every language version. A theme that already completes the trail itself does not get the items twice.
+* New variable `--satakunta-events-info-title-weight` for the weight of the details list title on the event page and in the popover. The default is 600, as before.
+
 
 = 3.2.0 =
 * Keyboard focus looks the same everywhere: the Tapahtumat and Harrastukset selector, the search and clear buttons, the layout toggle, the pagination, the cards, the rows, the popover's close button and the back link show one ring. Its colour, width and offset come from the new variables `--satakunta-events-focus-color`, `-focus-width` and `-focus-offset`.
