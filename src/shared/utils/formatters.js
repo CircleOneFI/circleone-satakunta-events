@@ -44,16 +44,19 @@ export const formatDateTime = (
  * Date-range parts with the collapse rules applied exactly once:
  * - same day: endDate is empty (only the time range differs)
  * - same year, different days: year omitted from the start date
+ * - a date in `currentYear`, when that is given: year omitted
  *
- * @param {string} startTime - ISO start time string
- * @param {string} endTime   - ISO end time string
- * @param {string} locale    - Locale for formatting (default: 'fi-FI')
+ * @param {string}      startTime   - ISO start time string
+ * @param {string}      endTime     - ISO end time string
+ * @param {string}      locale      - Locale for formatting (default: 'fi-FI')
+ * @param {number|null} currentYear - Year whose dates are written without it
  * @return {Object} Object with startDate, startTime, endDate, endTime strings
  */
 export const formatDateRangeParts = (
 	startTime,
 	endTime,
-	locale = 'fi-FI'
+	locale = 'fi-FI',
+	currentYear = null
 ) => {
 	if ( ! startTime ) {
 		return { startDate: '', startTime: '', endDate: '', endTime: '' };
@@ -67,10 +70,10 @@ export const formatDateRangeParts = (
 	const startParts = formatDateTime(
 		startTime,
 		locale,
-		! ( sameYear && ! sameDay )
+		! ( sameYear && ! sameDay ) && start.getFullYear() !== currentYear
 	);
 	const endParts = endTime
-		? formatDateTime( endTime, locale )
+		? formatDateTime( endTime, locale, end.getFullYear() !== currentYear )
 		: { date: '', time: '' };
 
 	return {
@@ -82,19 +85,32 @@ export const formatDateRangeParts = (
 };
 
 /**
- * Format a date range as a single string (used by the list/calendar cards)
+ * Format a date range as a single string (used by the list/calendar cards).
+ * A date of the current year is written without the year: on a card the
+ * reader takes "18.7." to be this year, and the event page gives the full date.
  *
  * @param {string} startTime - ISO start time string
  * @param {string} endTime   - ISO end time string
  * @param {string} locale    - Locale for formatting (default: 'fi-FI')
+ * @param {Date}   now       - The moment that decides the current year
  * @return {string} Formatted date/time range
  */
-export const formatDateRange = ( startTime, endTime, locale = 'fi-FI' ) => {
+export const formatDateRange = (
+	startTime,
+	endTime,
+	locale = 'fi-FI',
+	now = new Date()
+) => {
 	if ( ! startTime ) {
 		return '';
 	}
 
-	const parts = formatDateRangeParts( startTime, endTime, locale );
+	const parts = formatDateRangeParts(
+		startTime,
+		endTime,
+		locale,
+		now.getFullYear()
+	);
 	const startStr = [ parts.startDate, parts.startTime ]
 		.filter( Boolean )
 		.join( ' ' );
