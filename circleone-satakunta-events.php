@@ -4,7 +4,7 @@
  * Plugin Name:       CircleOne Satakunta Events -tapahtumat
  * Plugin URI:        https://github.com/CircleOneFI/circleone-satakunta-events
  * Description:       Näyttää Satakunta Events -palvelun tapahtumat ja harrastukset lohkoina: lista, kalenteri ja tapahtumasivu.
- * Version:           3.4.0
+ * Version:           3.5.0
  * Requires at least: 7.2
  * Requires PHP:      8.4
  * Author:            CircleOne

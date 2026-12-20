@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.4.0
+Stable tag: 3.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,13 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.5.0 =
+* Cards and list rows write a date of the current year without the year: `18.7. 09.30` instead of `18.7.2026 09.30`. A date of another year keeps the year. The event page and the popover still give the full date.
+* New variables for the texts of a card: `--satakunta-events-card-gap` for the gap between the title, the tags, the time and place and the description, and `--satakunta-events-meta-gap` and `-meta-line-height` for the time and the place.
+* The time and the place of a card can sit side by side: set `--satakunta-events-meta-direction` to `row`, and name a separator such as `"·"` with `--satakunta-events-meta-separator`. The separator is left out when the place wraps under the time or the card has only one of the two.
+* Without the new variables the cards look as before, apart from the year.
+
 
 = 3.4.0 =
 * The Tapahtumat and Harrastukset toggle has its own variables. The selected button takes its background, text and hover background from `--satakunta-events-type-selected-bg`, `-type-selected-color` and `-type-selected-bg-hover`, so a theme can set them as a pair without touching the pagination or the layout toggle. The unselected button can fill on hover with `-type-bg-hover` and `-type-color-hover`.
