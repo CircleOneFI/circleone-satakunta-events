@@ -32,6 +32,12 @@
 	--satakunta-events-title-weight: 600;
 	--satakunta-events-title-underline-thickness: auto;
 	--satakunta-events-meta-size: 0.875rem;
+
+	/* Card texts: the gaps and the layout of the time and the place */
+	--satakunta-events-card-gap: 0.5rem;
+	--satakunta-events-meta-gap: 0.5rem;
+	--satakunta-events-meta-direction: column;
+	--satakunta-events-meta-separator: none;
 	--satakunta-events-meta-color: inherit;
 
 	/* Filter fields */

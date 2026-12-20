@@ -152,6 +152,13 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   --satakunta-events-meta-size: 0.875rem;
   --satakunta-events-time-weight: inherit;
 
+  /* Kortin tekstit: nimen, ajan ja paikan välit ja asettelu */
+  --satakunta-events-card-gap: 0.5rem;
+  --satakunta-events-meta-gap: 0.5rem;
+  --satakunta-events-meta-line-height: inherit;
+  --satakunta-events-meta-direction: column;
+  --satakunta-events-meta-separator: none;
+
   /* Tagit: kategoriat ja kohderyhmät */
   --satakunta-events-tag-background-color: #f7f8f9;
   --satakunta-events-tag-color: inherit;
@@ -274,6 +281,8 @@ Muutama muuttuja toimii yhdessä toisten kanssa:
 - **Näkymän valinta ja sivutus** jakavat `control`-muuttujat. Jos ne tarvitsevat eri arvon, anna muuttuja vain toiselle: `.events-pagination { --satakunta-events-control-color: #000; }` tai `.satakunta-events-calendar__layout-toggle { ... }`.
 - **Näkymän valinnan väli.** Arvolla `0px` painikkeet ovat kiinni toisissaan ja jakavat reunuksen. Suuremmalla arvolla kummallakin on oma kehyksensä ja pyöristyksensä. Arvossa pitää olla yksikkö, samoin muuttujassa `control-border-width`.
 - **Kohdistus näppäimistöllä.** Painikkeet, Tapahtumat ja Harrastukset -valinta, näkymän valinta, sivutus, kortit, rivit, ponnahdusnäkymän sulkupainike ja Takaisin tapahtumiin -linkki saavat näppäimistöllä kohdistettuina saman kehän. Sen väri, leveys ja etäisyys tulevat `focus`-muuttujista. Pidä kehä selvästi taustasta erottuvana: kontrastin pitää olla vähintään 3:1.
+- **Kortin aika ja paikka.** `card-gap` on kortin tekstien väli (nimi, tagit, aika ja paikka, kuvaus) ja `meta-gap` ajan ja paikan väli. Arvolla `--satakunta-events-meta-direction: row` aika ja paikka asettuvat rinnakkain ja rivittyvät kapeassa tilassa. Niiden väliin saa merkin muuttujalla `--satakunta-events-meta-separator: "·"`. Merkki näkyy vain, kun kortissa on sekä aika että paikka. Muuttujat koskevat korttia ruudukossa ja Tapahtumalista-lohkon Lista-näkymässä, eivät kalenterin listanäkymän riviä.
+- **Vuosi kortissa ja rivissä.** Kuluvan vuoden päivämäärä näkyy ilman vuotta (`18.7. 09.30`), muun vuoden päivämäärä vuoden kanssa (`13.1.2027 16.00`). Tapahtumasivulla ja ponnahdusnäkymässä päivämäärä on aina kokonainen.
 - **Tietoluettelo** on sama tapahtumasivulla ja ponnahdusnäkymässä, joten `info`-muuttujat vaikuttavat kumpaankin. Jos haluat arvon vain tapahtumasivulle, anna se valitsimella `.wp-block-satakunta-events-single { ... }`.
 - **Tapahtumat ja Harrastukset -valinta** saa oletusvärinsä `form-color`-muuttujista, ja valitsemattoman painikkeen tausta on `control-bg`. Valitun painikkeen tausta ja teksti tulevat `type-selected`-muuttujista, joten ne voi asettaa parina erikseen sivutuksesta ja näkymän valinnasta. Valitun painikkeen reunus on taustan värinen. Täytetty hover onnistuu muuttujilla `type-bg-hover` ja `type-color-hover`. Ilman `type-font-size`-muuttujaa teksti on teeman painikkeille antamaa kokoa.
 - **Tumma pohja.** Lisäosan oletusvärit on tehty vaalealle pohjalle. Tummalla sivustolla aseta ainakin pinnat ja niiden tekstit pareina: `card-bg`, `popover-bg` ja `popover-color`, `field-bg`, `button-secondary-bg`, `control-bg` sekä `form-color`- ja `brand-color`-muuttujat. Jos `form-color` on vaalea, aseta myös `button-color` ja `control-selected-color` tummiksi. Kalenterin päivävalitsin pysyy vaaleana.

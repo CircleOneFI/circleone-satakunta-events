@@ -35,7 +35,7 @@
 .event-card__content {
 	padding: 0 1rem 0.5rem 1rem;
 	flex: 1;
-	gap: 0.5rem;
+	gap: var(--satakunta-events-card-gap);
 	display: flex;
 	flex-direction: column;
 
@@ -75,17 +75,54 @@
 	}
 }
 
+// The time and the place: one under the other by default. A theme can set
+// them side by side and name a separator to draw between them.
+$meta-column-gap: 1rem;
+
+.event-card__meta {
+	display: flex;
+	flex-flow: var(--satakunta-events-meta-direction) wrap;
+	gap: var(--satakunta-events-meta-gap) $meta-column-gap;
+
+	// The separator is drawn in the gap before the place. When the place
+	// starts a line, that is outside this box and is cut off.
+	overflow-x: clip;
+}
+
 .event-card__time {
 	display: block;
-	margin-bottom: 0.5rem;
 	font-size: var(--satakunta-events-meta-size);
 	font-weight: var(--satakunta-events-time-weight, inherit);
+	line-height: var(--satakunta-events-meta-line-height, inherit);
 	color: var(--satakunta-events-meta-color);
+
+	// Without a place after it the time keeps the space it has always had
+	// under it.
+	&:last-child {
+		margin-bottom: var(--satakunta-events-meta-gap);
+	}
 }
 
 .event-card__location {
 	font-size: var(--satakunta-events-meta-size);
+	line-height: var(--satakunta-events-meta-line-height, inherit);
 	color: var(--satakunta-events-meta-color);
+}
+
+// Only between a time and a place: a card with one of them has no separator.
+// Pulled back into the column gap without positioning, which would lift the
+// place above the stretched link of the card.
+.event-card__time + .event-card__location::before {
+	content: var(--satakunta-events-meta-separator);
+	display: inline-block;
+	width: $meta-column-gap;
+	margin-inline-start: -$meta-column-gap;
+	text-align: center;
+
+	// Decoration: an empty alternative text keeps it from being read aloud
+	@supports (content: "a" / "b") {
+		content: var(--satakunta-events-meta-separator) / "";
+	}
 }
 
 .event-card__description {
