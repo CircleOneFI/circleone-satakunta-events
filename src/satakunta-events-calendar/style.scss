@@ -69,8 +69,14 @@
 }
 
 .satakunta-events-calendar__type-btn {
-	padding: 0.5rem 1.5rem;
-	font-weight: 600;
+	// A flex container, so the label sits in the middle of a button that a
+	// theme has given a minimum height.
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--satakunta-events-type-min-height);
+	padding: var(--satakunta-events-type-padding);
+	font-weight: var(--satakunta-events-type-weight);
 	border: 2px solid var(--satakunta-events-form-color);
 	border-radius: 999px;
 	background-color: var(--satakunta-events-control-bg, #fff);
@@ -81,9 +87,9 @@
 
 	&:hover {
 		// Explicit background wins over theme button:hover styles
-		background-color: var(--satakunta-events-control-bg, #fff);
+		background-color: var(--satakunta-events-type-bg-hover, var(--satakunta-events-control-bg, #fff));
 		border-color: var(--satakunta-events-form-color-hover);
-		color: var(--satakunta-events-form-color-hover);
+		color: var(--satakunta-events-type-color-hover, var(--satakunta-events-form-color-hover));
 	}
 
 	// Keyboard focus: the same ring as on the cards. Every button of the
@@ -99,24 +105,33 @@
 		color: var(--satakunta-events-form-color);
 	}
 
+	// The selected button has its own background and text variables. They
+	// are set as a pair: the text of the selected page and layout button
+	// sits on another background, so one colour cannot serve both.
 	&--active {
-		background-color: var(--satakunta-events-form-color-active);
-		border-color: var(--satakunta-events-form-color-active);
-		color: var(--satakunta-events-control-selected-color);
+		background-color: var(--satakunta-events-type-selected-bg, var(--satakunta-events-form-color-active));
+		border-color: var(--satakunta-events-type-selected-bg, var(--satakunta-events-form-color-active));
+		color: var(--satakunta-events-type-selected-color, var(--satakunta-events-control-selected-color));
 
 		&:hover {
-			background-color: var(--satakunta-events-form-color-hover);
-			border-color: var(--satakunta-events-form-color-hover);
-			color: var(--satakunta-events-control-selected-color);
+			background-color: var(--satakunta-events-type-selected-bg-hover, var(--satakunta-events-form-color-hover));
+			border-color: var(--satakunta-events-type-selected-bg-hover, var(--satakunta-events-form-color-hover));
+			color: var(--satakunta-events-type-selected-color, var(--satakunta-events-control-selected-color));
 		}
 
 		&:focus {
-			background-color: var(--satakunta-events-form-color-active);
+			background-color: var(--satakunta-events-type-selected-bg, var(--satakunta-events-form-color-active));
 			border-color: var(--satakunta-events-brand-color);
 			box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
-			color: var(--satakunta-events-control-selected-color);
+			color: var(--satakunta-events-type-selected-color, var(--satakunta-events-control-selected-color));
 		}
 	}
+}
+
+// The label has the size variable, not the button: without the variable it
+// inherits the size the theme gives its buttons, as before.
+.satakunta-events-calendar__type-label {
+	font-size: var(--satakunta-events-type-font-size, inherit);
 }
 
 // Filters

@@ -456,7 +456,9 @@ const CalendarView = ( {
 							aria-pressed={ activeType === 'events' }
 							onClick={ () => handleTypeSwitch( 'events' ) }
 						>
-							{ t( 'events', language ) }
+							<span className="satakunta-events-calendar__type-label">
+								{ t( 'events', language ) }
+							</span>
 						</button>
 						<button
 							type="button"
@@ -468,7 +470,9 @@ const CalendarView = ( {
 							aria-pressed={ activeType === 'activities' }
 							onClick={ () => handleTypeSwitch( 'activities' ) }
 						>
-							{ t( 'hobbies', language ) }
+							<span className="satakunta-events-calendar__type-label">
+								{ t( 'hobbies', language ) }
+							</span>
 						</button>
 					</div>
 				) }

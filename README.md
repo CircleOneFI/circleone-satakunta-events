@@ -218,6 +218,17 @@ Kiinteät oletusarvot ovat tiedostossa `src/shared/variables.scss`. Jos oletus o
   --satakunta-events-layout-toggle-radius: 0;
   --satakunta-events-layout-toggle-gap: 0px;
 
+  /* Tapahtumat ja Harrastukset -valinta */
+  --satakunta-events-type-selected-bg: var(--satakunta-events-form-color-active);
+  --satakunta-events-type-selected-color: var(--satakunta-events-control-selected-color);
+  --satakunta-events-type-selected-bg-hover: var(--satakunta-events-form-color-hover);
+  --satakunta-events-type-bg-hover: var(--satakunta-events-control-bg); /* ilman sitä #fff */
+  --satakunta-events-type-color-hover: var(--satakunta-events-form-color-hover);
+  --satakunta-events-type-weight: 600;
+  --satakunta-events-type-font-size: inherit; /* painikkeen oma koko */
+  --satakunta-events-type-min-height: auto;
+  --satakunta-events-type-padding: 0.5rem 1.5rem;
+
   /* Latausrunko */
   --satakunta-events-skeleton-color: #f7f8f9;
   --satakunta-events-skeleton-color-alt: #eef0f2;
@@ -264,7 +275,7 @@ Muutama muuttuja toimii yhdessä toisten kanssa:
 - **Näkymän valinnan väli.** Arvolla `0px` painikkeet ovat kiinni toisissaan ja jakavat reunuksen. Suuremmalla arvolla kummallakin on oma kehyksensä ja pyöristyksensä. Arvossa pitää olla yksikkö, samoin muuttujassa `control-border-width`.
 - **Kohdistus näppäimistöllä.** Painikkeet, Tapahtumat ja Harrastukset -valinta, näkymän valinta, sivutus, kortit, rivit, ponnahdusnäkymän sulkupainike ja Takaisin tapahtumiin -linkki saavat näppäimistöllä kohdistettuina saman kehän. Sen väri, leveys ja etäisyys tulevat `focus`-muuttujista. Pidä kehä selvästi taustasta erottuvana: kontrastin pitää olla vähintään 3:1.
 - **Tietoluettelo** on sama tapahtumasivulla ja ponnahdusnäkymässä, joten `info`-muuttujat vaikuttavat kumpaankin. Jos haluat arvon vain tapahtumasivulle, anna se valitsimella `.wp-block-satakunta-events-single { ... }`.
-- **Tapahtumat ja Harrastukset -valinta** saa värinsä `form-color`-muuttujista. Valitsemattoman painikkeen tausta on `control-bg` ja valitun teksti `control-selected-color`. Omat arvot voi antaa valitsimella `.satakunta-events-calendar__type-toggle { ... }`.
+- **Tapahtumat ja Harrastukset -valinta** saa oletusvärinsä `form-color`-muuttujista, ja valitsemattoman painikkeen tausta on `control-bg`. Valitun painikkeen tausta ja teksti tulevat `type-selected`-muuttujista, joten ne voi asettaa parina erikseen sivutuksesta ja näkymän valinnasta. Valitun painikkeen reunus on taustan värinen. Täytetty hover onnistuu muuttujilla `type-bg-hover` ja `type-color-hover`. Ilman `type-font-size`-muuttujaa teksti on teeman painikkeille antamaa kokoa.
 - **Tumma pohja.** Lisäosan oletusvärit on tehty vaalealle pohjalle. Tummalla sivustolla aseta ainakin pinnat ja niiden tekstit pareina: `card-bg`, `popover-bg` ja `popover-color`, `field-bg`, `button-secondary-bg`, `control-bg` sekä `form-color`- ja `brand-color`-muuttujat. Jos `form-color` on vaalea, aseta myös `button-color` ja `control-selected-color` tummiksi. Kalenterin päivävalitsin pysyy vaaleana.
 - **Rajauskentän kohdistus.** Kohdistettu kenttä saa reunukseen värin `field-border-color-focus` ja ympärilleen kehän `field-focus-shadow`. Jos vaihdat kehän, pidä se selvästi erottuvana: näppäimistön käyttäjä näkee siitä, missä kohdistus on.
 
