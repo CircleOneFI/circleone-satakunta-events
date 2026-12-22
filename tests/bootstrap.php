@@ -17,6 +17,8 @@ final class WP_Stub {
 	public static array $http = array();
 	/** Addresses wp_remote_get() was asked for. */
 	public static array $requests = array();
+	/** The WordPress the site runs. */
+	public static string $wp_version = '7.2';
 
 	/**
 	 * Clears everything a test may have set.
@@ -26,6 +28,7 @@ final class WP_Stub {
 		self::$transients = array();
 		self::$http       = array();
 		self::$requests   = array();
+		self::$wp_version = '7.2';
 	}
 }
 
@@ -73,6 +76,10 @@ function get_file_data( string $file, array $headers ): array {
 		$data[ $key ] = $found ? trim( $match[1] ) : '';
 	}
 	return $data;
+}
+
+function get_bloginfo( string $show = '' ): string {
+	return 'version' === $show ? WP_Stub::$wp_version : '';
 }
 
 function get_plugin_data( string $file, bool $markup = true, bool $translate = true ): array {
