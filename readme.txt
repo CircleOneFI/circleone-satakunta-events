@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.5.0
+Stable tag: 3.5.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.5.1 =
+* WordPress's Updates page and the "View details" window now show which WordPress and PHP the plugin requires and which WordPress it is tested with.
 
 = 3.5.0 =
 * Cards and list rows write a date of the current year without the year: `18.7. 09.30` instead of `18.7.2026 09.30`. A date of another year keeps the year. The event page and the popover still give the full date.
