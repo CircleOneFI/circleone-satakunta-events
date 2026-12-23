@@ -436,7 +436,6 @@ const CalendarView = ( {
 		<div
 			ref={ containerRef }
 			className="satakunta-events-calendar__container"
-			id={ blockId }
 		>
 			{ /* Filters */ }
 			<>
@@ -596,7 +595,6 @@ const CalendarView = ( {
 								keys.searchPlaceholder,
 								language
 							) }
-							aria-label={ t( keys.searchPlaceholder, language ) }
 						/>
 					</div>
 				</div>
