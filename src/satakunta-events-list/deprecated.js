@@ -1,9 +1,13 @@
 /**
  * Deprecated versions of the Events List block.
  *
+ * v3: markup before the headingLevel attribute existed (no
+ * data-heading-level). Same schema-driven save as the current one, minus
+ * that attribute; it migrates to its default (2) on next save.
+ *
  * v2: markup before the showQuickInfo attribute existed (no
- * data-show-quick-info). Same schema-driven save as the current one, minus
- * that attribute; it migrates to its default (true) on next save.
+ * data-show-quick-info). As v3, minus that attribute too; it migrates to
+ * its default (true) on next save.
  *
  * v1: markup before the contentType attribute existed (no data-content-type).
  * Blocks saved with the old markup validate against this and are migrated
@@ -14,15 +18,20 @@ import { useBlockProps } from '@wordpress/block-editor';
 import { toDataAttributes } from '../shared/hydration';
 import metadata from './block.json';
 
-const { showQuickInfo, ...v2Attributes } = metadata.attributes;
-
-const v2 = {
-	attributes: v2Attributes,
+/**
+ * A deprecated version whose save is the schema-driven one for an older
+ * set of attributes.
+ *
+ * @param {Object} attributeDefs - The block.json "attributes" of that version
+ * @return {Object} Deprecation entry
+ */
+const schemaVersion = ( attributeDefs ) => ( {
+	attributes: attributeDefs,
 	supports: metadata.supports,
 	save( { attributes } ) {
 		const blockProps = useBlockProps.save( {
 			className: 'satakunta-events-list',
-			...toDataAttributes( attributes, v2Attributes ),
+			...toDataAttributes( attributes, attributeDefs ),
 		} );
 
 		const skeletonClass =
@@ -51,7 +60,13 @@ const v2 = {
 			</div>
 		);
 	},
-};
+} );
+
+const { headingLevel, ...v3Attributes } = metadata.attributes;
+const v3 = schemaVersion( v3Attributes );
+
+const { showQuickInfo, ...v2Attributes } = v3Attributes;
+const v2 = schemaVersion( v2Attributes );
 
 const { contentType, ...v1Attributes } = v2Attributes;
 
@@ -130,4 +145,4 @@ const v1 = {
 	},
 };
 
-export default [ v2, v1 ];
+export default [ v3, v2, v1 ];

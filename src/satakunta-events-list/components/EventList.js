@@ -35,6 +35,7 @@ import Pagination from './Pagination';
  * @param {boolean}  props.showEventPageLink - Whether to show the event page link
  * @param {boolean}  props.showQuickInfo     - Whether to show the popup's quick info row
  * @param {string}   props.bbox              - Bounding box filter
+ * @param {number}   props.headingLevel      - Heading level of the card titles
  * @return {Element} EventList component
  */
 const EventList = ( {
@@ -58,6 +59,7 @@ const EventList = ( {
 	showEventPageLink = false,
 	showQuickInfo = true,
 	bbox = '',
+	headingLevel = 2,
 	blockId = '',
 } ) => {
 	// Popover state
@@ -198,6 +200,7 @@ const EventList = ( {
 			onPrefetch: handlePrefetch,
 			isActive: activeEventId === event.id,
 			contentType,
+			headingLevel,
 		};
 
 		if ( displayMode !== 'list' ) {

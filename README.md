@@ -105,6 +105,7 @@ Lohkoilla ei ole kieliasetusta. Ne näkyvät sivun kielellä monikielisellä siv
 | Ohita ensimmäiset | Jättää pois N ensimmäistä kohdetta |
 | Aluerajaus (bbox) | Rajaus koordinaateilla (`minLon,minLat,maxLon,maxLat`) |
 | Näkymä | Ruudukko (`classic_grid`) tai Lista (`list`) |
+| Korttien otsikkotaso | H2 (oletus), H3 tai H4 (`headingLevel`). Valitse yhtä tasoa alempi kuin otsikko, jonka alla lohko on. |
 | Näyttöasetukset | Kuva, lyhyt kuvaus, paikka, kategoriat, kohderyhmät, sivutus, sivuttain selattava näkymä puhelimessa, avaus ponnahdusnäkymään, linkki tapahtumasivulle ja pikatietorivi (päivä, aika, kohderyhmät, hinta) ponnahdusnäkymässä |
 
 Sisältötyypin vaihto tyhjentää kategoria- ja kohderyhmävalinnan, koska tapahtumien ja harrastusten luettelot eivät ole samat.
@@ -118,6 +119,7 @@ Sisältötyypin vaihto tyhjentää kategoria- ja kohderyhmävalinnan, koska tapa
 | Kategoria / Kohderyhmä | Esirajaus aiheen ja kohderyhmän mukaan |
 | Tapahtumia per sivu | Kohteita sivulla |
 | Oletusnäkymä | Ruudukko tai Lista |
+| Korttien otsikkotaso | H2 (oletus), H3 tai H4. Valitse yhtä tasoa alempi kuin otsikko, jonka alla lohko on. |
 | Näyttöasetukset | Kuva, kuvaus, paikka, kategoriat, kohderyhmät, avaus ponnahdusnäkymään, linkki tapahtumasivulle ja pikatietorivi ponnahdusnäkymässä |
 
 ### Tapahtumasivu

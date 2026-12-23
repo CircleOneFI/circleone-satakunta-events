@@ -20,6 +20,7 @@ import './editor.scss';
 import { useLocations, useEvents } from '../shared/hooks';
 import { EventCard, EventRow } from '../satakunta-events-list/components';
 import { GridIcon, ListIcon } from '../shared/components/Icons';
+import HeadingLevelControl from '../shared/components/HeadingLevelControl';
 
 import { LANGUAGES } from '../shared/languages';
 import { getEditorLanguage } from '../shared/api';
@@ -56,6 +57,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		openInPopup,
 		showEventPageLink,
 		showQuickInfo,
+		headingLevel,
 	} = attributes;
 
 	// The preview follows the language of the page being edited, as the
@@ -265,6 +267,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						options={ DISPLAY_MODES }
 						onChange={ ( value ) =>
 							setAttributes( { displayMode: value } )
+						}
+					/>
+
+					<HeadingLevelControl
+						value={ headingLevel }
+						onChange={ ( value ) =>
+							setAttributes( { headingLevel: value } )
 						}
 					/>
 
@@ -488,6 +497,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									blockId={ blockId }
 									index={ index }
 									contentType={ contentType }
+									headingLevel={ headingLevel }
 									onEventClick={ ignoreEventClick }
 								/>
 							) : (
@@ -502,6 +512,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									blockId={ blockId }
 									index={ index }
 									contentType={ contentType }
+									headingLevel={ headingLevel }
 									onEventClick={ ignoreEventClick }
 								/>
 							)

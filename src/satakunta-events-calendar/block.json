@@ -63,6 +63,11 @@
 		"showQuickInfo": {
 			"type": "boolean",
 			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2,
+			"enum": [ 2, 3, 4 ]
 		}
 	},
 	"supports": {

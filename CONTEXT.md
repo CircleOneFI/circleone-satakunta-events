@@ -26,6 +26,10 @@ The WordPress page (default `/tapahtuma/`) hosting the Single Event block. Deep 
 
 The Single Event block is rendered entirely server-side in PHP (no frontend JS): `render.php` builds the full markup from the transient-cached fetch that also powers the SEO title/meta. Its `event-info` details list mirrors the React `EventInfo` component (still used by the list/calendar popovers) and its `event-details` classes are styled by `EventDetails.scss`: the CSS class contract is shared, so changes to either side's classes must be applied to both. The React `EventDetails` component itself was deleted when server rendering landed. One deliberate difference: the title of the details list is an `h2` on the event page, where it follows the `h1`, and an `h3` in the popover, where it follows the event's `h2`.
 
+## Card heading level (Korttien otsikkotaso)
+
+The heading element of a card or row title in the Events List and Events Calendar blocks, set per block with the `headingLevel` attribute (2, 3 or 4). A card title belongs one level below the heading the block sits under, and only the editor of the page knows that heading, so the level is a setting and is never derived from the page. The default is 2 in both blocks, because in practice they sit straight after the `h1`; a block under an `h2` is set to 3. Before the setting existed the titles were always an `h3`, so blocks saved then now give an `h2`. The popover is a dialog with its own `h2` and is not affected.
+
 ## Event images (Tapahtumakuvat)
 
 The API gives each item's image as `thumbnails` (`sm` 320, `md` 640, `lg` 1024, `xl` 1920 pixels wide, plus a `srcset` of the four) and `originalImageUrl`. The widths are upper bounds, not promises: the proxy scales down only (`mode=scale-down`) and never enlarges, so a variant is at most as large as the source image.

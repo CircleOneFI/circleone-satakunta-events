@@ -81,6 +81,7 @@ const CONTENT_KEYS = {
  * @param {Function}    props.onPrefetch        - Event prefetch handler
  * @param {Object}      props.scrollRef         - Ref to the scroll container
  * @param {string}      props.contentType       - "events" or "activities"
+ * @param {number}      props.headingLevel      - Heading level of the card titles
  * @return {Element} Events list section
  */
 const EventsListSection = ( {
@@ -100,6 +101,7 @@ const EventsListSection = ( {
 	onEventClick,
 	onPrefetch,
 	scrollRef,
+	headingLevel,
 } ) => {
 	// Fetch events data (with suspense: true, data is guaranteed when rendered)
 	const {
@@ -175,6 +177,7 @@ const EventsListSection = ( {
 			onPrefetch,
 			isActive: activeEventId === event.id,
 			contentType,
+			headingLevel,
 		};
 
 		if ( currentLayout === 'classic_grid' ) {
@@ -263,6 +266,7 @@ const EventsListSection = ( {
  * @param {boolean} props.showEventPageLink - Whether to show the event page link
  * @param {boolean} props.showQuickInfo     - Whether to show the popup's quick info row
  * @param {string}  props.contentType       - "events", "activities" or "both"
+ * @param {number}  props.headingLevel      - Heading level of the card titles
  * @return {Element} CalendarView component
  */
 const CalendarView = ( {
@@ -279,6 +283,7 @@ const CalendarView = ( {
 	openInPopup = true,
 	showEventPageLink = false,
 	showQuickInfo = true,
+	headingLevel = 2,
 	blockId = '',
 } ) => {
 	// Form values (before search)
@@ -683,6 +688,7 @@ const CalendarView = ( {
 						onEventClick={ handleEventClick }
 						onPrefetch={ handlePrefetch }
 						scrollRef={ containerRef }
+						headingLevel={ headingLevel }
 					/>
 				</Suspense>
 			</ErrorBoundary>

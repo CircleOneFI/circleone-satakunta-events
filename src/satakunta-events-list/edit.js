@@ -26,6 +26,7 @@ import {
 	useEvents,
 } from '../shared/hooks';
 import { EventCard } from './components';
+import HeadingLevelControl from '../shared/components/HeadingLevelControl';
 import { getEditorLanguage } from '../shared/api';
 import { getLocationsToggleLabel } from '../shared/utils';
 
@@ -67,6 +68,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		showEventPageLink,
 		showQuickInfo,
 		bbox,
+		headingLevel,
 	} = attributes;
 
 	// The preview follows the language of the page being edited, as the
@@ -406,6 +408,13 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						</ButtonGroup>
 					</div>
 
+					<HeadingLevelControl
+						value={ headingLevel }
+						onChange={ ( value ) =>
+							setAttributes( { headingLevel: value } )
+						}
+					/>
+
 					{ ( displayMode === 'list' ||
 						displayMode === 'classic_grid' ) && (
 						<ToggleControl
@@ -572,6 +581,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									blockId={ blockId }
 									index={ index }
 									contentType={ contentType }
+									headingLevel={ headingLevel }
 									onEventClick={ ignoreEventClick }
 								/>
 							);

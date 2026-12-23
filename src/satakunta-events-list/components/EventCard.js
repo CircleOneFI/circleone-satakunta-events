@@ -6,6 +6,7 @@ import { formatDateRange, truncateText } from '../../shared/utils/formatters';
 import { TagList } from '../../shared/components/Tag';
 import BlurImage from '../../shared/components/BlurImage';
 import { buildEventPageUrl } from '../../shared/api';
+import { headingTag } from '../../shared/utils/headingTag';
 
 /**
  * EventCard component
@@ -23,6 +24,7 @@ import { buildEventPageUrl } from '../../shared/api';
  * @param {boolean}  props.isActive        - Whether this event is active
  * @param {Function} props.onPrefetch      - Prefetch handler
  * @param {string}   props.contentType     - "events" or "activities", for the title link
+ * @param {number}   props.headingLevel    - Heading level of the title (2 to 4)
  * @return {Element} EventCard component
  */
 const EventCard = ( {
@@ -38,6 +40,7 @@ const EventCard = ( {
 	onPrefetch,
 	isActive = false,
 	contentType = 'events',
+	headingLevel = 2,
 } ) => {
 	const {
 		id,
@@ -60,6 +63,7 @@ const EventCard = ( {
 		: '';
 
 	const eventPageUrl = buildEventPageUrl( id, contentType );
+	const Title = headingTag( headingLevel );
 
 	/**
 	 * Handle title link click. With a handler the click is handled in-page
@@ -104,7 +108,7 @@ const EventCard = ( {
 			) }
 
 			<div className="event-card__content">
-				<h3
+				<Title
 					id={ `event-title-${ blockId }-${ index }` }
 					className="event-card__title"
 					itemProp="name"
@@ -118,7 +122,7 @@ const EventCard = ( {
 					>
 						{ name }
 					</a>
-				</h3>
+				</Title>
 
 				{ showAudience && audience.length > 0 && (
 					<TagList tags={ audience } />
