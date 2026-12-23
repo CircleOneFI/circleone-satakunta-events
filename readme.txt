@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.5.1
+Stable tag: 3.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,12 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.6.0 =
+* Accessibility: the titles of the cards and list rows are an h2 instead of an h3, so the heading levels no longer skip one when the block comes straight after the h1 of the page. This applies to the blocks already on the pages. The look of the titles does not change.
+* New setting "Korttien otsikkotaso" in the Events List and Events Calendar blocks: H2, H3 or H4. Choose H3 for a block that sits under an h2.
+* Accessibility: the text search field of the calendar is named by its visible label "Hae tekstillä" (WCAG 2.5.3).
+* Accessibility: the calendar no longer writes the same id on two elements.
 
 = 3.5.1 =
 * WordPress's Updates page and the "View details" window now show which WordPress and PHP the plugin requires and which WordPress it is tested with.
