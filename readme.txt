@@ -4,7 +4,7 @@ Tags: events, gutenberg, blocks, satakunta, tapahtumat
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 3.6.0
+Stable tag: 3.7.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ Lisäosa ei ole Satakunta Events -palvelun eikä sen ylläpitäjien virallinen t
 Jos sivustolla on vanha Satakunta Events Blocks, poista se ensin käytöstä. Lohkot ja niiden asetukset säilyvät.
 
 == Changelog ==
+
+= 3.7.0 =
+* Updates are installed only when their zip carries the maintainer's signature for that release, checked over the downloaded file before WordPress installs it. A release without a signature is not offered, and the zip of an older release attached to a newer one is refused.
 
 = 3.6.0 =
 * Accessibility: the titles of the cards and list rows are an h2 instead of an h3, so the heading levels no longer skip one when the block comes straight after the h1 of the page. This applies to the blocks already on the pages. The look of the titles does not change.
