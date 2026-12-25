@@ -50,7 +50,7 @@ test(
 		$update = updater()->check( false, array(), TEST_PLUGIN_BASE );
 
 		assert_same( '3.1.0', $update['version'] );
-		assert_same( TEST_PACKAGE, $update['package'] );
+		assert_same( 'circleone-signed:' . TEST_PACKAGE, $update['package'], 'only this plugin\'s download filter can fetch it' );
 		assert_same( 'circleone-satakunta-events', $update['slug'] );
 		assert_same( 'https://github.com/CircleOneFI/circleone-satakunta-events', $update['url'] );
 		assert_same( array( 'https://api.github.com/repos/CircleOneFI/circleone-satakunta-events/releases/latest' ), WP_Stub::$requests );
@@ -268,7 +268,7 @@ test(
 
 		assert_same( 'CircleOne Satakunta Events -tapahtumat', $info->name );
 		assert_same( '3.1.0', $info->version );
-		assert_same( TEST_PACKAGE, $info->download_link );
+		assert_same( 'circleone-signed:' . TEST_PACKAGE, $info->download_link );
 		assert_same( '8.4', $info->requires_php );
 		assert_same( '<p>Korjattu &lt;kalenteri&gt;.</p>', $info->sections['changelog'] );
 		assert_same( '<p>Tapahtumat &lt;lohkoina&gt;.</p>', $info->sections['description'] );
@@ -389,7 +389,7 @@ function downloads_left(): array {
  * first. GitHub serves the fixture zip at $package and $signature next to it.
  */
 function update_download( GitHub_Updater $updater, string $package, ?string $signature = null, array $hook_extra = array() ): mixed {
-	WP_Stub::$downloads = array( $package => signature_fixture( 'package.bin' ) );
+	WP_Stub::$downloads = array( (string) preg_replace( '#^circleone-signed:#', '', $package ) => signature_fixture( 'package.bin' ) );
 	WP_Stub::$requests  = array();
 	WP_Stub::$http      = array(
 		null === $signature
@@ -408,7 +408,7 @@ function update_download( GitHub_Updater $updater, string $package, ?string $sig
 test(
 	'signature: an update is installed when its zip carries the maintainer\'s signature for its release',
 	function (): void {
-		$file = update_download( updater(), TEST_PACKAGE, signature_fixture( 'release.sig' ) );
+		$file = update_download( updater(), 'circleone-signed:' . TEST_PACKAGE, signature_fixture( 'release.sig' ) );
 
 		assert_same( true, is_string( $file ), 'the downloaded file is installed' );
 		assert_same( signature_fixture( 'package.bin' ), file_get_contents( $file ) );
@@ -422,7 +422,7 @@ test(
 	function (): void {
 		$before = downloads_left();
 		foreach ( array( 'other-key.sig', 'other-release.sig', 'wrong-namespace.sig', null ) as $sig ) {
-			$result = update_download( updater(), TEST_PACKAGE, null === $sig ? null : signature_fixture( $sig ) );
+			$result = update_download( updater(), 'circleone-signed:' . TEST_PACKAGE, null === $sig ? null : signature_fixture( $sig ) );
 
 			assert_same( true, is_wp_error( $result ) && 'circleone_package_signature' === $result->code, (string) $sig );
 			assert_same( $before, downloads_left(), 'the refused zip is deleted' );
@@ -469,5 +469,23 @@ test(
 		assert_same( false, update_download( updater(), 'https://downloads.wordpress.org/plugin/akismet.zip', null, array( 'plugin' => 'akismet/akismet.php' ) ) );
 		assert_same( false, update_download( updater(), 'https://github.com/CircleOneFI/circleone-login-logo/releases/download/v1.0.0/circleone-login-logo.zip', null, array( 'plugin' => 'circleone-login-logo/circleone-login-logo.php' ) ) );
 		assert_same( array(), WP_Stub::$requests );
+	}
+);
+
+test(
+	'signature: without this plugin\'s download filter WordPress cannot fetch the offered package',
+	function (): void {
+		WP_Stub::$http = array( release_response() );
+		$package       = updater()->check( false, array(), TEST_PLUGIN_BASE )['package'];
+		// A deactivated plugin, a site of a network where it is not network active, wp --skip-plugins:
+		// WordPress then downloads the package itself, and download_url() takes only web addresses.
+		// GitHub would serve the zip at either address; download_url() refuses the address itself.
+		WP_Stub::$downloads = array(
+			TEST_PACKAGE => signature_fixture( 'package.bin' ),
+			$package    => signature_fixture( 'package.bin' ),
+		);
+
+		assert_same( true, is_wp_error( download_url( $package ) ) );
+		assert_same( false, file_exists( $package ), 'nor is it a local file' );
 	}
 );

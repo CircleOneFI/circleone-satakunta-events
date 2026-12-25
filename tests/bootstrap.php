@@ -130,6 +130,9 @@ function wp_remote_retrieve_body( array|WP_Error $response ): string {
  * Like WordPress: saves the body of the address in a temporary file, or gives a WP_Error.
  */
 function download_url( string $url, int $timeout = 300 ): string|WP_Error {
+	if ( 1 !== preg_match( '#^https?://#i', $url ) ) {
+		return new WP_Error( 'http_request_failed', 'A valid URL was not provided.' ); // As wp_safe_remote_get().
+	}
 	if ( ! isset( WP_Stub::$downloads[ $url ] ) ) {
 		return new WP_Error( 'http_404', 'Not Found' );
 	}

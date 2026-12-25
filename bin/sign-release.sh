@@ -9,10 +9,10 @@
 # here from the tag, in a temporary folder, with the same build the workflow
 # runs (npm ci and the tag's scripts/build-plugin-zip.sh), and signs that zip,
 # never bytes from GitHub. The draft's zip must hold the same files with the
-# same bytes outside build/. The compiled build/ of a Linux runner and of this
-# computer differ (chunk names, minified code), so those differences are only
-# shown. The local zip and its signature replace the draft's zip; the other
-# files of the draft (the software bills of materials) stay.
+# same bytes, the compiled build/ included: the signature then also says that
+# the maintainer's build of the tag equals the workflow's. The local zip and
+# its signature replace the draft's zip; the other files of the draft (the
+# software bills of materials) stay.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -54,26 +54,11 @@ mkdir "$work/released" "$work/local"
 unzip -q "$work/release/$slug.zip" -d "$work/released"
 unzip -q "$work/src/$slug.zip" -d "$work/local"
 
-# Every file outside build/, by name and by bytes.
-outside_build() {
-	( cd "$1" && find . ! -type d | LC_ALL=C sort | grep -v "^\./$slug/build/" ) || true
-}
-if [ "$(outside_build "$work/released")" != "$(outside_build "$work/local")" ]; then
-	echo "The draft's zip and $tag built here hold different files outside build/. Not signed:" >&2
-	diff <(outside_build "$work/released") <(outside_build "$work/local") >&2 || true
+# Every file, build/ included, by name and by bytes.
+if ! diff -r "$work/released" "$work/local" >/dev/null; then
+	echo "The zip of the draft release differs from $tag built here. Not signed:" >&2
+	diff -rq "$work/released" "$work/local" >&2 || true
 	exit 1
-fi
-while IFS= read -r file; do
-	if ! cmp -s "$work/released/$file" "$work/local/$file"; then
-		echo "$file in the draft's zip differs from $tag built here. Not signed." >&2
-		exit 1
-	fi
-done < <(outside_build "$work/local")
-if diff -rq "$work/released/$slug/build" "$work/local/$slug/build" >/dev/null 2>&1; then
-	echo "build/ is the same in the draft's zip and here."
-else
-	echo "build/ differs between the draft's zip and here, as expected; the zip built here is published:"
-	diff -rq "$work/released/$slug/build" "$work/local/$slug/build" || true
 fi
 
 key="$(git config --get user.signingkey)"
