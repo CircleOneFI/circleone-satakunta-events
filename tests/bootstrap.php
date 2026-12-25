@@ -19,6 +19,8 @@ final class WP_Stub {
 	public static array $requests = array();
 	/** The WordPress the site runs. */
 	public static string $wp_version = '7.2';
+	/** Bodies download_url() saves, by address. */
+	public static array $downloads = array();
 
 	/**
 	 * Clears everything a test may have set.
@@ -29,11 +31,16 @@ final class WP_Stub {
 		self::$http       = array();
 		self::$requests   = array();
 		self::$wp_version = '7.2';
+		self::$downloads  = array();
 	}
 }
 
 class WP_Error {
-	public function __construct( public string $code = '' ) {}
+	public function __construct( public string $code = '', public string $message = '' ) {}
+}
+
+function __( string $text, string $domain = 'default' ): string {
+	return $text;
 }
 
 function is_wp_error( mixed $thing ): bool {
@@ -117,6 +124,24 @@ function wp_remote_retrieve_response_code( array|WP_Error $response ): int|strin
 
 function wp_remote_retrieve_body( array|WP_Error $response ): string {
 	return is_array( $response ) ? ( $response['body'] ?? '' ) : '';
+}
+
+/**
+ * Like WordPress: saves the body of the address in a temporary file, or gives a WP_Error.
+ */
+function download_url( string $url, int $timeout = 300 ): string|WP_Error {
+	if ( ! isset( WP_Stub::$downloads[ $url ] ) ) {
+		return new WP_Error( 'http_404', 'Not Found' );
+	}
+	$file = sys_get_temp_dir() . '/satakunta-events-download-' . bin2hex( random_bytes( 6 ) ) . '.tmp';
+	file_put_contents( $file, WP_Stub::$downloads[ $url ] );
+	return $file;
+}
+
+function wp_delete_file( string $file ): void {
+	if ( is_file( $file ) ) {
+		unlink( $file );
+	}
 }
 
 require dirname( __DIR__ ) . '/includes/class-github-updater.php';

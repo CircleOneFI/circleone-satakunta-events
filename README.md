@@ -357,7 +357,17 @@ git tag v3.0.0
 git push origin main v3.0.0
 ```
 
-Tagi käynnistää työnkulun `.github/workflows/release.yml`. Se tarkistaa, että tagi vastaa kaikkia kolmea versionumeroa, ajaa testit, rakentaa zip-paketin ja julkaisee sen GitHub-julkaisuna. Asennetut lisäosat löytävät uuden version seuraavassa päivitystarkistuksessa.
+4. Kun Release-työnkulku on valmis, allekirjoita ja julkaise:
+
+```bash
+bin/sign-release.sh v3.0.0
+```
+
+Tagi käynnistää työnkulun `.github/workflows/release.yml`. Se tarkistaa, että tagi vastaa kaikkia kolmea versionumeroa, ajaa testit, rakentaa zip-paketin ja tekee siitä GitHub-julkaisun luonnoksen ohjelmistoluetteloiden kanssa. Luonnosta ei tarjota sivustoille.
+
+Skripti tarkistaa, että julkaisu on yhä luonnos ja että tagi on sama kuin GitHubiin työnnetty tagi `main`-haarassa. Se purkaa tagin väliaikaiseen hakemistoon, asentaa sinne lukitustiedoston paketit (`npm ci`) ja rakentaa zipin samalla skriptillä kuin työnkulku (`scripts/build-plugin-zip.sh`). Repon omaa `node_modules`- tai `build/`-hakemistoa se ei käytä. Luonnoksen zipin jokaisen tiedoston pitää olla tavu tavulta sama `build/`-hakemiston ulkopuolella, muuten skripti keskeyttää. Käännetty `build/` eroaa Linuxin ja Macin välillä, joten sen erot skripti vain näyttää. Lopuksi skripti allekirjoittaa oman zipinsä samalla avaimella, jolla git allekirjoittaa commitit, ja tarkistaa allekirjoituksen tagin omalla päivityskoodilla. Sitten se korvaa luonnoksen zipin omallaan, liittää allekirjoituksen (`circleone-satakunta-events.zip.sig`) ja julkaisee julkaisun. Ohjelmistoluettelot jäävät ennalleen. Julkaistun zipin `build/` on siis käännetty ylläpitäjän koneella, ei CI:ssä. Asennetut lisäosat löytävät uuden version seuraavassa päivitystarkistuksessa.
+
+Lisäosa asentaa päivityksen vain, jos zipin allekirjoitus on tehty juuri tälle lisäosalle ja tälle julkaisulle avaimella, jonka julkinen osa on `GitHub_Updater::RELEASE_KEYS`-listassa. Allekirjoituksen nimiavaruus on `circleone-satakunta-events-release-<tagi>`. Toisen CircleOne-lisäosan tai vanhan version zipiä ei siis voi liittää uuteen julkaisuun, vaikka avain on lisäosille yhteinen. Allekirjoitus tarkistetaan ladatusta zipistä ennen asennusta. Pelkkä kirjoitusoikeus repoon ei siis riitä päivityksen julkaisemiseen sivustoille.
 
 Paketissa ovat vain lisäosan tarvitsemat tiedostot: päätiedosto (tuotannon rajapintaosoitteella), `readme.txt`, `LICENSE`, `build/`, `includes/` ja `assets/`.
 

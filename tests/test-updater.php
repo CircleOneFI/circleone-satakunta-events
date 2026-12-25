@@ -6,22 +6,33 @@ const TEST_REPO        = 'CircleOneFI/circleone-satakunta-events';
 const TEST_PLUGIN_BASE = 'circleone-satakunta-events/circleone-satakunta-events.php';
 const TEST_PACKAGE     = 'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/circleone-satakunta-events.zip';
 
+/** A file of tests/fixtures/signature: bytes signed with ssh-keygen -Y sign and a throwaway key. */
+function signature_fixture( string $name ): string {
+	return (string) file_get_contents( __DIR__ . '/fixtures/signature/' . $name );
+}
+
+/** An updater that trusts the throwaway key of the fixtures. */
 function updater(): GitHub_Updater {
-	return new GitHub_Updater( TEST_PLUGIN_FILE, TEST_REPO );
+	return new GitHub_Updater( TEST_PLUGIN_FILE, TEST_REPO, array( signature_fixture( 'release.pub' ) ) );
 }
 
 /**
  * A response like the one GitHub gives for releases/latest.
  */
 function release_response( array $release = array(), int $code = 200 ): array {
+	$tag      = (string) ( $release['tag_name'] ?? 'v3.1.0' );
 	$release += array(
-		'tag_name'     => 'v3.1.0',
+		'tag_name'     => $tag,
 		'body'         => 'Korjattu <kalenteri>.',
 		'published_at' => '2026-12-18T10:00:00Z',
 		'assets'       => array(
 			array(
 				'name'                 => 'circleone-satakunta-events.zip',
-				'browser_download_url' => TEST_PACKAGE,
+				'browser_download_url' => 'https://github.com/' . TEST_REPO . '/releases/download/' . $tag . '/circleone-satakunta-events.zip',
+			),
+			array(
+				'name'                 => 'circleone-satakunta-events.zip.sig',
+				'browser_download_url' => 'https://github.com/' . TEST_REPO . '/releases/download/' . $tag . '/circleone-satakunta-events.zip.sig',
 			),
 		),
 	);
@@ -284,5 +295,179 @@ test(
 		assert_same( true, in_array( 'update_plugins_github.com', $hooks, true ) );
 		assert_same( true, in_array( 'plugins_api', $hooks, true ) );
 		assert_same( true, in_array( 'delete_site_transient_update_plugins', $hooks, true ) );
+		assert_same( true, in_array( 'upgrader_pre_download', $hooks, true ) );
+	}
+);
+
+test(
+	'updater: a zip of another repository or another release is not offered',
+	function (): void {
+		foreach ( array(
+			'https://github.com/someone/circleone-satakunta-events/releases/download/v3.1.0/circleone-satakunta-events.zip',
+			'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.0.0/circleone-satakunta-events.zip',
+			'https://github.com/CircleOneFI/circleone-satakunta-events/raw/main/circleone-satakunta-events.zip',
+		) as $url ) {
+			WP_Stub::reset();
+			$assets        = json_decode( release_response()['body'], true )['assets'];
+			$assets[0]     = array(
+				'name'                 => 'circleone-satakunta-events.zip',
+				'browser_download_url' => $url,
+			);
+			WP_Stub::$http = array( release_response( array( 'assets' => $assets ) ) );
+
+			assert_same( false, updater()->check( false, array(), TEST_PLUGIN_BASE ), $url );
+		}
+	}
+);
+
+test(
+	'updater: a release without the maintainer\'s signature, or with one from another release, is not offered',
+	function (): void {
+		$zip = array(
+			'name'                 => 'circleone-satakunta-events.zip',
+			'browser_download_url' => TEST_PACKAGE,
+		);
+		foreach ( array(
+			array( $zip ),
+			array(
+				$zip,
+				array(
+					'name'                 => 'circleone-satakunta-events.zip.sig',
+					'browser_download_url' => 'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.0.0/circleone-satakunta-events.zip.sig',
+				),
+			),
+		) as $assets ) {
+			WP_Stub::reset();
+			WP_Stub::$http = array( release_response( array( 'assets' => $assets ) ) );
+
+			assert_same( false, updater()->check( false, array(), TEST_PLUGIN_BASE ) );
+		}
+	}
+);
+
+test(
+	'signature: one ssh-keygen made with the release key over these bytes for this release is valid',
+	function (): void {
+		$file = __DIR__ . '/fixtures/signature/package.bin';
+		$keys = array( signature_fixture( 'release.pub' ) );
+
+		assert_same( true, GitHub_Updater::verify_signature( $file, signature_fixture( 'release.sig' ), $keys, 'v3.1.0' ) );
+		assert_same( false, GitHub_Updater::verify_signature( $file, signature_fixture( 'release.sig' ), $keys, 'v3.2.0' ), 'the zip of v3.1.0 attached to another release' );
+		assert_same( false, GitHub_Updater::verify_signature( $file, signature_fixture( 'other-release.sig' ), $keys, 'v3.1.0' ), 'signed for another release' );
+		assert_same( false, GitHub_Updater::verify_signature( $file, signature_fixture( 'other-key.sig' ), $keys, 'v3.1.0' ), 'another key' );
+		assert_same( false, GitHub_Updater::verify_signature( $file, signature_fixture( 'wrong-namespace.sig' ), $keys, 'v3.1.0' ), 'signed for another plugin' );
+		assert_same( false, GitHub_Updater::verify_signature( $file, '', $keys, 'v3.1.0' ), 'no signature' );
+		assert_same( false, GitHub_Updater::verify_signature( $file, "-----BEGIN SSH SIGNATURE-----\nU1NIU0lH\n-----END SSH SIGNATURE-----", $keys, 'v3.1.0' ), 'a broken signature' );
+		assert_same( false, GitHub_Updater::verify_signature( $file, signature_fixture( 'release.sig' ), array(), 'v3.1.0' ), 'no trusted key' );
+
+		$changed = tempnam( sys_get_temp_dir(), 'satakunta-events' );
+		file_put_contents( $changed, file_get_contents( $file ) . 'x' );
+		$valid = GitHub_Updater::verify_signature( $changed, signature_fixture( 'release.sig' ), $keys, 'v3.1.0' );
+		unlink( $changed );
+		assert_same( false, $valid, 'changed bytes' );
+	}
+);
+
+test(
+	'signature: the plugin trusts at least one Ed25519 release key',
+	function (): void {
+		assert_same( true, count( GitHub_Updater::RELEASE_KEYS ) > 0 );
+		foreach ( GitHub_Updater::RELEASE_KEYS as $key ) {
+			$blob = base64_decode( explode( ' ', $key )[1] ?? '', true );
+			assert_same( true, str_starts_with( $key, 'ssh-ed25519 ' ) && is_string( $blob ) && 51 === strlen( $blob ), $key );
+		}
+	}
+);
+
+/** The temporary files download_url() has left behind. */
+function downloads_left(): array {
+	return glob( sys_get_temp_dir() . '/satakunta-events-download-*' ) ?: array();
+}
+
+/**
+ * WordPress downloads the package of an update through upgrader_pre_download
+ * first. GitHub serves the fixture zip at $package and $signature next to it.
+ */
+function update_download( GitHub_Updater $updater, string $package, ?string $signature = null, array $hook_extra = array() ): mixed {
+	WP_Stub::$downloads = array( $package => signature_fixture( 'package.bin' ) );
+	WP_Stub::$requests  = array();
+	WP_Stub::$http      = array(
+		null === $signature
+			? array(
+				'response' => array( 'code' => 404 ),
+				'body'     => 'Not Found',
+			)
+			: array(
+				'response' => array( 'code' => 200 ),
+				'body'     => $signature,
+			),
+	);
+	return $updater->verify_download( false, $package, null, $hook_extra );
+}
+
+test(
+	'signature: an update is installed when its zip carries the maintainer\'s signature for its release',
+	function (): void {
+		$file = update_download( updater(), TEST_PACKAGE, signature_fixture( 'release.sig' ) );
+
+		assert_same( true, is_string( $file ), 'the downloaded file is installed' );
+		assert_same( signature_fixture( 'package.bin' ), file_get_contents( $file ) );
+		assert_same( array( TEST_PACKAGE . '.sig' ), WP_Stub::$requests );
+		unlink( $file );
+	}
+);
+
+test(
+	'signature: an update without a valid signature is refused and its download deleted',
+	function (): void {
+		$before = downloads_left();
+		foreach ( array( 'other-key.sig', 'other-release.sig', 'wrong-namespace.sig', null ) as $sig ) {
+			$result = update_download( updater(), TEST_PACKAGE, null === $sig ? null : signature_fixture( $sig ) );
+
+			assert_same( true, is_wp_error( $result ) && 'circleone_package_signature' === $result->code, (string) $sig );
+			assert_same( $before, downloads_left(), 'the refused zip is deleted' );
+		}
+	}
+);
+
+test(
+	'signature: the signed zip of one release is refused under another release',
+	function (): void {
+		$before = downloads_left();
+		$result = update_download( updater(), 'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.9.0/circleone-satakunta-events.zip', signature_fixture( 'release.sig' ) );
+
+		assert_same( true, is_wp_error( $result ) );
+		assert_same( $before, downloads_left(), 'the refused zip is deleted' );
+	}
+);
+
+test(
+	'signature: a package of this plugin from anywhere but its releases is refused without downloading it',
+	function (): void {
+		foreach ( array(
+			'https://example.test/circleone-satakunta-events.zip',
+			'https://example.test/?https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/circleone-satakunta-events.zip',
+			'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/other.zip',
+			'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/sub/circleone-satakunta-events.zip',
+			'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/circleone-satakunta-events.zip.sig',
+			'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/circleone-satakunta-events-old.zip',
+		) as $package ) {
+			$result = update_download( updater(), $package, signature_fixture( 'release.sig' ), array( 'plugin' => TEST_PLUGIN_BASE ) );
+
+			assert_same( true, is_wp_error( $result ), $package );
+			assert_same( array(), WP_Stub::$requests, 'is not even downloaded' );
+		}
+		// The address alone marks a package of this repository, whatever WordPress says it updates.
+		$result = update_download( updater(), 'https://github.com/CircleOneFI/circleone-satakunta-events/releases/download/v3.1.0/other.zip', signature_fixture( 'release.sig' ) );
+		assert_same( true, is_wp_error( $result ) );
+	}
+);
+
+test(
+	'signature: the packages of other plugins are left to WordPress',
+	function (): void {
+		assert_same( false, update_download( updater(), 'https://downloads.wordpress.org/plugin/akismet.zip', null, array( 'plugin' => 'akismet/akismet.php' ) ) );
+		assert_same( false, update_download( updater(), 'https://github.com/CircleOneFI/circleone-login-logo/releases/download/v1.0.0/circleone-login-logo.zip', null, array( 'plugin' => 'circleone-login-logo/circleone-login-logo.php' ) ) );
+		assert_same( array(), WP_Stub::$requests );
 	}
 );
